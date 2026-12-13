@@ -5,6 +5,8 @@ Website statis ini dibangun menggunakan **Jupyter Book** (`sphinx-book-theme`) y
 
 ## Profil
 
+<img src="photo.jpg" alt="Foto Profil A. Fikri Mutawakkil" width="220">
+
 - **Nama**: A.Fikri Mutawakkil
 - **NIM**: 240411100105
 - **Jurusan**: Teknik Informatika
