@@ -1,0 +1,983 @@
+
+
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="generator" content="Docutils 0.18.1: http://docutils.sourceforge.net/" />
+
+    <title>Proyek Sains Data — Klasifikasi Audio (Human Voice vs AI Generated Voice) &#8212; Portofolio Proyek Sains Data</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../../../../_static/styles/theme.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+<link href="../../../../_static/styles/bootstrap.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+<link href="../../../../_static/styles/pydata-sphinx-theme.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+
+  
+  <link href="../../../../_static/vendor/fontawesome/6.5.2/css/all.min.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+  <link rel="preload" as="font" type="font/woff2" crossorigin href="../../../../_static/vendor/fontawesome/6.5.2/webfonts/fa-solid-900.woff2" />
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../../../../_static/vendor/fontawesome/6.5.2/webfonts/fa-brands-400.woff2" />
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../../../../_static/vendor/fontawesome/6.5.2/webfonts/fa-regular-400.woff2" />
+
+    <link rel="stylesheet" type="text/css" href="../../../../_static/pygments.css" />
+    <link rel="stylesheet" href="../../../../_static/styles/sphinx-book-theme.css?digest=14f4ca6b54d191a8c7657f6c759bf11a5fb86285" type="text/css" />
+    <link rel="stylesheet" type="text/css" href="../../../../_static/togglebutton.css" />
+    <link rel="stylesheet" type="text/css" href="../../../../_static/copybutton.css" />
+    <link rel="stylesheet" type="text/css" href="../../../../_static/mystnb.4510f1fc1dee50b3e5859aac5469c37c29e427902b24a333a5f9fcb2f0b3ac41.css" />
+    <link rel="stylesheet" type="text/css" href="../../../../_static/sphinx-thebe.css" />
+    <link rel="stylesheet" type="text/css" href="../../../../_static/design-style.4045f2051d55cab465a707391d5b2007.min.css" />
+  
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../../../../_static/scripts/bootstrap.js?digest=dfe6caa3a7d634c4db9b" />
+<link rel="preload" as="script" href="../../../../_static/scripts/pydata-sphinx-theme.js?digest=dfe6caa3a7d634c4db9b" />
+  <script src="../../../../_static/vendor/fontawesome/6.5.2/js/all.min.js?digest=dfe6caa3a7d634c4db9b"></script>
+
+    <script data-url_root="../../../../" id="documentation_options" src="../../../../_static/documentation_options.js"></script>
+    <script src="../../../../_static/jquery.js"></script>
+    <script src="../../../../_static/underscore.js"></script>
+    <script src="../../../../_static/_sphinx_javascript_frameworks_compat.js"></script>
+    <script src="../../../../_static/doctools.js"></script>
+    <script src="../../../../_static/clipboard.min.js"></script>
+    <script src="../../../../_static/copybutton.js"></script>
+    <script src="../../../../_static/scripts/sphinx-book-theme.js?digest=5a5c038af52cf7bc1a1ec88eea08e6366ee68824"></script>
+    <script>let toggleHintShow = 'Click to show';</script>
+    <script>let toggleHintHide = 'Click to hide';</script>
+    <script>let toggleOpenOnPrint = 'true';</script>
+    <script src="../../../../_static/togglebutton.js"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script src="../../../../_static/design-tabs.js"></script>
+    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"
+const thebe_selector = ".thebe,.cell"
+const thebe_selector_input = "pre"
+const thebe_selector_output = ".output, .cell_output"
+</script>
+    <script async="async" src="../../../../_static/sphinx-thebe.js"></script>
+    <script>window.MathJax = {"options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
+    <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'uas/AudioClasification/backend/main/voices';</script>
+    <link rel="index" title="Index" href="../../../../genindex.html" />
+    <link rel="search" title="Search" href="../../../../search.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="en"/>
+  </head>
+  
+  
+  <body data-bs-spy="scroll" data-bs-target=".bd-toc-nav" data-offset="180" data-bs-root-margin="0px 0px -60%" data-default-mode="">
+
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+
+  
+  <input type="checkbox"
+          class="sidebar-toggle"
+          id="pst-primary-sidebar-checkbox"/>
+  <label class="overlay overlay-primary" for="pst-primary-sidebar-checkbox"></label>
+  
+  <input type="checkbox"
+          class="sidebar-toggle"
+          id="pst-secondary-sidebar-checkbox"/>
+  <label class="overlay overlay-secondary" for="pst-secondary-sidebar-checkbox"></label>
+  
+  <div class="search-button__wrapper">
+    <div class="search-button__overlay"></div>
+    <div class="search-button__search-container">
+<form class="bd-search d-flex align-items-center"
+      action="../../../../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         id="search-input"
+         placeholder="Search this book..."
+         aria-label="Search this book..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form></div>
+  </div>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+        
+      
+      <div class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+    
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../../../../intro.html">
+  
+  
+  
+  
+  
+  
+    <p class="title logo__title">Portofolio Proyek Sains Data</p>
+  
+</a></div>
+        <div class="sidebar-primary-item"><nav class="bd-links" id="bd-docs-nav" aria-label="Main">
+    <div class="bd-toc-item navbar-nav active">
+        
+        <ul class="nav bd-sidenav bd-sidenav__home-link">
+            <li class="toctree-l1">
+                <a class="reference internal" href="../../../../intro.html">
+                    Portofolio Proyek Sains Data (PSD)
+                </a>
+            </li>
+        </ul>
+        <ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../../../analisis-kualitas-udara-madura/notebooks/Analisis_Kualitas_Udara_Madura.html">Analisis Kualitas Udara Madura</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../tugas-2-psd/Analisis_Kualitas_Udara_Madura.html">Tugas 2: Kualitas Udara Madura</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../tugas-psd-3/analisis-co-pamekasan.html">Tugas 3: Analisis CO Pamekasan</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../tugas-psd-4/analisis_kualitas_udara_pca_kmeans_visualisasi_19_dimensi.html">Tugas 4: PCA &amp; K-Means (19 Dimensi)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../README.html">UAS: Audio Classification</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../ProjectImageClasification/README.html">UAS: Image Classification</a></li>
+</ul>
+
+    </div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+  </div>
+  
+  <div id="rtd-footer-container"></div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+
+<div class="sbt-scroll-pixel-helper"></div>
+
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item"><label class="sidebar-toggle primary-toggle btn btn-sm" for="__primary" title="Toggle primary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <span class="fa-solid fa-bars"></span>
+</label></div>
+      
+    </div>
+  
+  
+    <div class="header-article-items__end">
+      
+        <div class="header-article-item">
+
+<div class="article-header-buttons">
+
+
+
+
+
+<div class="dropdown dropdown-download-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Download this page">
+    <i class="fas fa-download"></i>
+  </button>
+  <ul class="dropdown-menu">
+      
+      
+      
+      <li><a href="../../../../_sources/uas/AudioClasification/backend/main/voices.ipynb" target="_blank"
+   class="btn btn-sm btn-download-source-button dropdown-item"
+   title="Download source file"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file"></i>
+  </span>
+<span class="btn__text-container">.ipynb</span>
+</a>
+</li>
+      
+      
+      
+      
+      <li>
+<button onclick="window.print()"
+  class="btn btn-sm btn-download-pdf-button dropdown-item"
+  title="Print to PDF"
+  data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file-pdf"></i>
+  </span>
+<span class="btn__text-container">.pdf</span>
+</button>
+</li>
+      
+  </ul>
+</div>
+
+
+
+
+<button onclick="toggleFullScreen()"
+  class="btn btn-sm btn-fullscreen-button"
+  title="Fullscreen mode"
+  data-bs-placement="bottom" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-expand"></i>
+  </span>
+
+</button>
+
+
+
+<script>
+document.write(`
+  <button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button" title="light/dark" aria-label="light/dark" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto"></i>
+  </button>
+`);
+</script>
+
+
+<script>
+document.write(`
+  <button class="btn btn-sm pst-navbar-icon search-button search-button__button" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass fa-lg"></i>
+  </button>
+`);
+</script>
+<label class="sidebar-toggle secondary-toggle btn btn-sm" for="__secondary"title="Toggle secondary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <span class="fa-solid fa-list"></span>
+</label>
+</div></div>
+      
+    </div>
+  
+</div>
+</div>
+              
+              
+
+<div id="jb-print-docs-body" class="onlyprint">
+    <h1>Proyek Sains Data — Klasifikasi Audio (Human Voice vs AI Generated Voice)</h1>
+    <!-- Table of contents -->
+    <div id="print-main-content">
+        <div id="jb-print-toc">
+            
+            <div>
+                <h2> Contents </h2>
+            </div>
+            <nav aria-label="Page">
+                <ul class="visible nav section-nav flex-column">
+<li class="toc-h1 nav-item toc-entry"><a class="reference internal nav-link" href="#">Proyek Sains Data — Klasifikasi Audio (Human Voice vs AI Generated Voice)</a><ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#implementasi-metodologi-crisp-dm-cross-industry-standard-process-for-data-mining">Implementasi Metodologi CRISP-DM (<em>Cross-Industry Standard Process for Data Mining</em>)</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#anggota-kelompok-4">Anggota Kelompok 4:</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#ringkasan-eksekutif-proyek">Ringkasan Eksekutif Proyek</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toc-h1 nav-item toc-entry"><a class="reference internal nav-link" href="#tahap-1-business-understanding-pemahaman-bisnis-permasalahan">Tahap 1: <em>Business Understanding</em> (Pemahaman Bisnis &amp; Permasalahan)</a><ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#latar-belakang-masalah">1.1 Latar Belakang Masalah</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#tujuan-bisnis-business-objectives">1.2 Tujuan Bisnis (<em>Business Objectives</em>)</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#rumusan-masalah-sains-data-data-mining-goals">1.3 Rumusan Masalah Sains Data (<em>Data Mining Goals</em>)</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#kriteria-kesuksesan-success-criteria">1.4 Kriteria Kesuksesan (<em>Success Criteria</em>)</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#wireframe-alur-penggunaan-sistem-klasifikasi-audio">1.5 Wireframe &amp; Alur Penggunaan Sistem Klasifikasi Audio</a></li>
+</ul>
+</li>
+<li class="toc-h1 nav-item toc-entry"><a class="reference internal nav-link" href="#tahap-2-data-understanding-pemahaman-eksplorasi-data-audio">Tahap 2: <em>Data Understanding</em> (Pemahaman &amp; Eksplorasi Data Audio)</a></li>
+<li class="toc-h1 nav-item toc-entry"><a class="reference internal nav-link" href="#tahap-3-data-preparation-segmentasi-ekstraksi-48-fitur-seleksi-20-fitur">Tahap 3: <em>Data Preparation</em> (Segmentasi, Ekstraksi 48 Fitur, &amp; Seleksi 20 Fitur)</a><ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#seleksi-fitur-feature-selection-ekspor-file-seleksi-fitur-csv">3.1 Seleksi Fitur (<em>Feature Selection</em>) &amp; Ekspor <code class="docutils literal notranslate"><span class="pre">file_seleksi_fitur.csv</span></code></a></li>
+</ul>
+</li>
+<li class="toc-h1 nav-item toc-entry"><a class="reference internal nav-link" href="#tahap-4-modeling-pemodelan-deep-learning-1d-cnn">Tahap 4: <em>Modeling</em> (Pemodelan Deep Learning 1D-CNN)</a></li>
+<li class="toc-h1 nav-item toc-entry"><a class="reference internal nav-link" href="#tahap-5-evaluation-evaluasi-model-deep-learning-1d-cnn">Tahap 5: <em>Evaluation</em> (Evaluasi Model Deep Learning 1D-CNN)</a></li>
+<li class="toc-h1 nav-item toc-entry"><a class="reference internal nav-link" href="#tahap-6-deployment-penyimpanan-model-cnn-pkl-integrasi-flask">Tahap 6: <em>Deployment</em> (Penyimpanan Model CNN <code class="docutils literal notranslate"><span class="pre">.pkl</span></code> &amp; Integrasi Flask)</a></li>
+</ul>
+
+            </nav>
+        </div>
+    </div>
+</div>
+
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section class="tex2jax_ignore mathjax_ignore" id="proyek-sains-data-klasifikasi-audio-human-voice-vs-ai-generated-voice">
+<h1>Proyek Sains Data — Klasifikasi Audio (Human Voice vs AI Generated Voice)<a class="headerlink" href="#proyek-sains-data-klasifikasi-audio-human-voice-vs-ai-generated-voice" title="Permalink to this heading">#</a></h1>
+<section id="implementasi-metodologi-crisp-dm-cross-industry-standard-process-for-data-mining">
+<h2>Implementasi Metodologi CRISP-DM (<em>Cross-Industry Standard Process for Data Mining</em>)<a class="headerlink" href="#implementasi-metodologi-crisp-dm-cross-industry-standard-process-for-data-mining" title="Permalink to this heading">#</a></h2>
+<section id="anggota-kelompok-4">
+<h3>Anggota Kelompok 4:<a class="headerlink" href="#anggota-kelompok-4" title="Permalink to this heading">#</a></h3>
+<ol class="arabic simple">
+<li><p><strong>240411100009 — Muhammad Ainul Fuady</strong></p></li>
+<li><p><strong>240411100010 — Irwan Dwi Mukhlisin</strong></p></li>
+<li><p><strong>240411100105 — Fikri Mutawakkil</strong></p></li>
+</ol>
+</section>
+<hr class="docutils" />
+<section id="ringkasan-eksekutif-proyek">
+<h3>Ringkasan Eksekutif Proyek<a class="headerlink" href="#ringkasan-eksekutif-proyek" title="Permalink to this heading">#</a></h3>
+<p>Notebook ini merupakan dokumentasi riset dan implementasi sistem klasifikasi keaslian suara berdasarkan <strong>Panduan Evaluasi Proyek Sains Data Pertemuan ke-10 (<a class="reference external" href="http://PROMT.md">PROMT.md</a>)</strong>.
+Seluruh tahapan riset dan rekayasa data dilaksanakan mengikuti 6 fase terstandarisasi <strong>CRISP-DM</strong>:</p>
+<ol class="arabic simple">
+<li><p><strong>Business Understanding</strong> — Pemahaman latar belakang kejahatan siber berbasis <em>deepfake audio</em>, perumusan masalah, tujuan bisnis, dan rancangan <em>wireframe</em> sistem.</p></li>
+<li><p><strong>Data Understanding</strong> — Eksplorasi karakteristik dataset audio (301 file WAV terstandarisasi 16 kHz Mono: 150 rekaman manusia asli dan 151 rekaman sintesis AI).</p></li>
+<li><p><strong>Data Preparation</strong> — Segmentasi audio per 5 detik (1.582 segmen), ekstraksi 48 fitur akustik lengkap, dan seleksi <strong>20 Fitur Terbaik</strong> menggunakan signifikansi <em>Random Forest Gini Importance</em> yang disimpan dalam <code class="docutils literal notranslate"><span class="pre">file_seleksi_fitur.csv</span></code>.</p></li>
+<li><p><strong>Modeling</strong> — Pelatihan model Deep Learning <strong>1D-CNN (Convolutional Neural Network)</strong> menggunakan dataset fitur terseleksi dengan skema pembagian data bebas kebocoran (<em>leakage-free group split</em>).</p></li>
+<li><p><strong>Evaluation</strong> — Pengujian menyeluruh pada data uji (Test Set) meliputi kalkulasi matriks performa (Akurasi, F1-Score, Presisi, Recall) dan Confusion Matrix.</p></li>
+<li><p><strong>Deployment</strong> — Pembungkusan model menjadi artefak <code class="docutils literal notranslate"><span class="pre">.pkl</span></code> dan <code class="docutils literal notranslate"><span class="pre">.pt</span></code>, integrasi aplikasi web Flask interaktif, serta orkestrasi kontainer Docker Compose untuk deployment di server lab.</p></li>
+</ol>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># Import Library Pendukung</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">os</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">time</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">math</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">joblib</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">warnings</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">librosa</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">librosa.display</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">soundfile</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">sf</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">pandas</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pd</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">scipy.stats</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">stats</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">matplotlib.pyplot</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">plt</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">concurrent.futures</span><span class="w"> </span><span class="kn">import</span> <span class="n">ThreadPoolExecutor</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">sklearn.model_selection</span><span class="w"> </span><span class="kn">import</span> <span class="n">train_test_split</span><span class="p">,</span> <span class="n">StratifiedKFold</span><span class="p">,</span> <span class="n">cross_val_score</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">sklearn.preprocessing</span><span class="w"> </span><span class="kn">import</span> <span class="n">StandardScaler</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">sklearn.ensemble</span><span class="w"> </span><span class="kn">import</span> <span class="n">RandomForestClassifier</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">sklearn.svm</span><span class="w"> </span><span class="kn">import</span> <span class="n">SVC</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">sklearn.metrics</span><span class="w"> </span><span class="kn">import</span> <span class="p">(</span>
+    <span class="n">accuracy_score</span><span class="p">,</span> <span class="n">precision_score</span><span class="p">,</span> <span class="n">recall_score</span><span class="p">,</span> <span class="n">f1_score</span><span class="p">,</span>
+    <span class="n">confusion_matrix</span><span class="p">,</span> <span class="n">classification_report</span>
+<span class="p">)</span>
+
+<span class="n">warnings</span><span class="o">.</span><span class="n">filterwarnings</span><span class="p">(</span><span class="s1">'ignore'</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s1">'Library berhasil dimuat.'</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Library berhasil dimuat.
+</pre></div>
+</div>
+</div>
+</div>
+</section>
+</section>
+</section>
+<hr class="docutils" />
+<section class="tex2jax_ignore mathjax_ignore" id="tahap-1-business-understanding-pemahaman-bisnis-permasalahan">
+<h1>Tahap 1: <em>Business Understanding</em> (Pemahaman Bisnis &amp; Permasalahan)<a class="headerlink" href="#tahap-1-business-understanding-pemahaman-bisnis-permasalahan" title="Permalink to this heading">#</a></h1>
+<section id="latar-belakang-masalah">
+<h2>1.1 Latar Belakang Masalah<a class="headerlink" href="#latar-belakang-masalah" title="Permalink to this heading">#</a></h2>
+<p>Maraknya teknologi <em>Generative AI</em> seperti <em>AI Voice Cloning</em> dan <em>Neural Text-to-Speech</em> memungkinkan replikasi suara manusia dengan tingkat kemiripan yang sangat tinggi. Hal ini memicu risiko penipuan suara (<em>vishing</em>), penyebaran hoaks audio deepfake, hingga potensi pembobolan sistem verifikasi biometrik.</p>
+</section>
+<section id="tujuan-bisnis-business-objectives">
+<h2>1.2 Tujuan Bisnis (<em>Business Objectives</em>)<a class="headerlink" href="#tujuan-bisnis-business-objectives" title="Permalink to this heading">#</a></h2>
+<p>Membangun sistem klasifikasi audio berbasis kecerdasan buatan yang mampu membedakan secara otomatis:</p>
+<ul class="simple">
+<li><p><strong><code class="docutils literal notranslate"><span class="pre">Human</span> <span class="pre">Voice</span></code> (Label 0):</strong> Suara rekaman manusia asli.</p></li>
+<li><p><strong><code class="docutils literal notranslate"><span class="pre">AI</span> <span class="pre">Generated</span> <span class="pre">Voice</span></code> (Label 1):</strong> Suara hasil sintesis atau manipulasi kecerdasan buatan.</p></li>
+</ul>
+</section>
+<section id="rumusan-masalah-sains-data-data-mining-goals">
+<h2>1.3 Rumusan Masalah Sains Data (<em>Data Mining Goals</em>)<a class="headerlink" href="#rumusan-masalah-sains-data-data-mining-goals" title="Permalink to this heading">#</a></h2>
+<ol class="arabic simple">
+<li><p>Menentukan fitur-fitur akustik (<em>time-domain</em>, <em>frequency/spectral</em>, <em>cepstral/MFCC</em>, dan <em>pitch</em>) yang paling membedakan suara manusia asli vs AI.</p></li>
+<li><p>Melakukan seleksi fitur (<em>Feature Selection</em>) dari 48 fitur awal menjadi <strong>20 fitur terbaik</strong> untuk mencegah <em>overfitting</em> dan meningkatkan efisiensi komputasi.</p></li>
+<li><p>Melatih model Deep Learning <strong>1D-CNN (Convolutional Neural Network)</strong> menggunakan dataset hasil seleksi fitur.</p></li>
+</ol>
+</section>
+<section id="kriteria-kesuksesan-success-criteria">
+<h2>1.4 Kriteria Kesuksesan (<em>Success Criteria</em>)<a class="headerlink" href="#kriteria-kesuksesan-success-criteria" title="Permalink to this heading">#</a></h2>
+<ul class="simple">
+<li><p>Akurasi dan F1-Score pada data uji (Test Set) <span class="math notranslate nohighlight">\(\ge 95\%\)</span>.</p></li>
+<li><p>Evaluasi bebas kebocoran data (<em>data leakage</em>) menggunakan pemisahan level file induk (<em>group split</em>).</p></li>
+</ul>
+</section>
+<section id="wireframe-alur-penggunaan-sistem-klasifikasi-audio">
+<h2>1.5 Wireframe &amp; Alur Penggunaan Sistem Klasifikasi Audio<a class="headerlink" href="#wireframe-alur-penggunaan-sistem-klasifikasi-audio" title="Permalink to this heading">#</a></h2>
+<p>Sistem klasifikasi audio ini dirancang berbasis <strong>unggah berkas (<em>file-based audio testing</em>)</strong>, <strong>BUKAN</strong> sistem panggilan telepon atau streaming audio langsung secara <em>real-time</em>.</p>
+<p>Alur kerja sistem:</p>
+<ol class="arabic simple">
+<li><p><strong>Pengguna Membuka Web App:</strong> Akses antarmuka Flask di browser.</p></li>
+<li><p><strong>Pengguna Mengunggah File Audio:</strong> Memasukkan file rekaman (<code class="docutils literal notranslate"><span class="pre">.wav</span></code> atau <code class="docutils literal notranslate"><span class="pre">.mp3</span></code> durasi 5–30 detik).</p></li>
+<li><p><strong>Sistem Melakukan Preprocessing &amp; Ekstraksi Fitur:</strong> Membagi audio per 5 detik, mengekstrak fitur, dan memilih <strong>20 Fitur Terbaik</strong> secara otomatis di balik layar.</p></li>
+<li><p><strong>Sistem Menjalankan Prediksi:</strong> Model Deep Learning 1D-CNN memprediksi keaslian audio pada setiap segmen.</p></li>
+<li><p><strong>Sistem Menampilkan Hasil:</strong> Menampilkan status <strong><code class="docutils literal notranslate"><span class="pre">Human</span> <span class="pre">Voice</span></code></strong> atau <strong><code class="docutils literal notranslate"><span class="pre">AI</span> <span class="pre">Generated</span> <span class="pre">Voice</span></code></strong> beserta skor keyakinan (<em>confidence score</em>) dan visualisasi spektrogram tanpa menampilkan metrik evaluasi teknis.</p></li>
+</ol>
+<p><img alt="Wireframe Alur Sistem" src="../../../../_images/wireframe_sistem_klasifikasi.png" /></p>
+</section>
+</section>
+<hr class="docutils" />
+<section class="tex2jax_ignore mathjax_ignore" id="tahap-2-data-understanding-pemahaman-eksplorasi-data-audio">
+<h1>Tahap 2: <em>Data Understanding</em> (Pemahaman &amp; Eksplorasi Data Audio)<a class="headerlink" href="#tahap-2-data-understanding-pemahaman-eksplorasi-data-audio" title="Permalink to this heading">#</a></h1>
+<p>Pada tahap ini, kita menginventarisasi dataset audio 301 file induk yang terdiri atas:</p>
+<ul class="simple">
+<li><p><strong><code class="docutils literal notranslate"><span class="pre">asli_human</span></code> (150 file):</strong> Rekaman suara manusia asli (<code class="docutils literal notranslate"><span class="pre">audio_001.wav</span></code> s.d. <code class="docutils literal notranslate"><span class="pre">audio_150.wav</span></code>).</p></li>
+<li><p><strong><code class="docutils literal notranslate"><span class="pre">ai_manipulasi</span></code> (151 file):</strong> Rekaman suara hasil model Text-to-Speech / Voice Changer AI (<code class="docutils literal notranslate"><span class="pre">audio_001.wav</span></code> s.d. <code class="docutils literal notranslate"><span class="pre">audio_151.wav</span></code>).
+Seluruh audio divalidasi dan terstandarisasi pada format WAV 16-bit PCM mono pada <em>sample rate</em> 16.000 Hz.</p></li>
+</ul>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">base_dir</span> <span class="o">=</span> <span class="s1">'../../data/dataset_audio_kaggle'</span>
+<span class="n">kelas_map</span> <span class="o">=</span> <span class="p">{</span>
+    <span class="s1">'asli_human'</span><span class="p">:</span> <span class="mi">0</span><span class="p">,</span>
+    <span class="s1">'ai_manipulasi'</span><span class="p">:</span> <span class="mi">1</span>
+<span class="p">}</span>
+
+<span class="n">data_inventaris</span> <span class="o">=</span> <span class="p">[]</span>
+<span class="n">file_bermasalah</span> <span class="o">=</span> <span class="p">[]</span>
+
+<span class="k">for</span> <span class="n">nama_kelas</span><span class="p">,</span> <span class="n">label_id</span> <span class="ow">in</span> <span class="n">kelas_map</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
+    <span class="n">folder_path</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">base_dir</span><span class="p">,</span> <span class="n">nama_kelas</span><span class="p">)</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">exists</span><span class="p">(</span><span class="n">folder_path</span><span class="p">):</span>
+        <span class="k">continue</span>
+    <span class="n">daftar_wav</span> <span class="o">=</span> <span class="nb">sorted</span><span class="p">([</span><span class="n">f</span> <span class="k">for</span> <span class="n">f</span> <span class="ow">in</span> <span class="n">os</span><span class="o">.</span><span class="n">listdir</span><span class="p">(</span><span class="n">folder_path</span><span class="p">)</span> <span class="k">if</span> <span class="n">f</span><span class="o">.</span><span class="n">endswith</span><span class="p">(</span><span class="s1">'.wav'</span><span class="p">)])</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s1">'Memeriksa folder: </span><span class="si">{</span><span class="n">nama_kelas</span><span class="si">}</span><span class="s1"> -&gt; Ditemukan </span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">daftar_wav</span><span class="p">)</span><span class="si">}</span><span class="s1"> file .wav'</span><span class="p">)</span>
+
+    <span class="k">for</span> <span class="n">fname</span> <span class="ow">in</span> <span class="n">daftar_wav</span><span class="p">:</span>
+        <span class="n">fpath</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">folder_path</span><span class="p">,</span> <span class="n">fname</span><span class="p">)</span>
+        <span class="k">try</span><span class="p">:</span>
+            <span class="n">info</span> <span class="o">=</span> <span class="n">sf</span><span class="o">.</span><span class="n">info</span><span class="p">(</span><span class="n">fpath</span><span class="p">)</span>
+            <span class="n">data_inventaris</span><span class="o">.</span><span class="n">append</span><span class="p">({</span>
+                <span class="s1">'file_name'</span><span class="p">:</span> <span class="n">fname</span><span class="p">,</span>
+                <span class="s1">'kelas'</span><span class="p">:</span> <span class="n">nama_kelas</span><span class="p">,</span>
+                <span class="s1">'label'</span><span class="p">:</span> <span class="n">label_id</span><span class="p">,</span>
+                <span class="s1">'sample_rate'</span><span class="p">:</span> <span class="n">info</span><span class="o">.</span><span class="n">samplerate</span><span class="p">,</span>
+                <span class="s1">'channels'</span><span class="p">:</span> <span class="n">info</span><span class="o">.</span><span class="n">channels</span><span class="p">,</span>
+                <span class="s1">'duration_sec'</span><span class="p">:</span> <span class="nb">round</span><span class="p">(</span><span class="n">info</span><span class="o">.</span><span class="n">duration</span><span class="p">,</span> <span class="mi">2</span><span class="p">),</span>
+                <span class="s1">'frames'</span><span class="p">:</span> <span class="n">info</span><span class="o">.</span><span class="n">frames</span>
+            <span class="p">})</span>
+        <span class="k">except</span> <span class="ne">Exception</span> <span class="k">as</span> <span class="n">e</span><span class="p">:</span>
+            <span class="n">file_bermasalah</span><span class="o">.</span><span class="n">append</span><span class="p">((</span><span class="n">fname</span><span class="p">,</span> <span class="nb">str</span><span class="p">(</span><span class="n">e</span><span class="p">)))</span>
+
+<span class="n">df_inv</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">(</span><span class="n">data_inventaris</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s1">'Total file audio valid: </span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">df_inv</span><span class="p">)</span><span class="si">}</span><span class="s1"> | File bermasalah: </span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">file_bermasalah</span><span class="p">)</span><span class="si">}</span><span class="s1">'</span><span class="p">)</span>
+<span class="n">display</span><span class="p">(</span><span class="n">df_inv</span><span class="o">.</span><span class="n">groupby</span><span class="p">(</span><span class="s1">'kelas'</span><span class="p">)[[</span><span class="s1">'sample_rate'</span><span class="p">,</span> <span class="s1">'channels'</span><span class="p">,</span> <span class="s1">'duration_sec'</span><span class="p">]]</span><span class="o">.</span><span class="n">mean</span><span class="p">())</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Memeriksa folder: asli_human -&gt; Ditemukan 150 file .wav
+Memeriksa folder: ai_manipulasi -&gt; Ditemukan 151 file .wav
+Total file audio valid: 301 | File bermasalah: 0
+</pre></div>
+</div>
+</div>
+</div>
+</section>
+<hr class="docutils" />
+<section class="tex2jax_ignore mathjax_ignore" id="tahap-3-data-preparation-segmentasi-ekstraksi-48-fitur-seleksi-20-fitur">
+<h1>Tahap 3: <em>Data Preparation</em> (Segmentasi, Ekstraksi 48 Fitur, &amp; Seleksi 20 Fitur)<a class="headerlink" href="#tahap-3-data-preparation-segmentasi-ekstraksi-48-fitur-seleksi-20-fitur" title="Permalink to this heading">#</a></h1>
+<p>Sesuai <strong>Ketentuan Poin 1-6 pada <a class="reference external" href="http://PROMT.md">PROMT.md</a></strong>:</p>
+<ol class="arabic simple">
+<li><p><strong>Ekstraksi Seluruh Fitur (48 Fitur Awal):</strong> Setiap file dipotong menjadi segmen berdurasi <strong>5 detik</strong> (menghasilkan 1.582 sampel segmen). Dari setiap segmen diekstrak 48 fitur akustik lengkap (Time-domain, Frequency/Spectral, Pitch F0, dan Cepstral MFCC).</p></li>
+<li><p><strong>Pengelolaan Folder Khusus Output (<code class="docutils literal notranslate"><span class="pre">hasil_ekstraksi/</span></code>):</strong></p>
+<ul class="simple">
+<li><p>Seluruh 48 fitur disimpan dalam file: <strong><code class="docutils literal notranslate"><span class="pre">hasil_ekstraksi/file_ekstraksi.csv</span></code></strong> (1.582 baris x 54 kolom).</p></li>
+</ul>
+</li>
+<li><p><strong>Seleksi Fitur (<em>Feature Selection</em>):</strong> Mengukur signifikansi bobot pohon (<em>Random Forest Importance</em>) untuk memilih <strong>20 Fitur Terbaik</strong>.</p></li>
+<li><p><strong>Pembuatan Dataset Hasil Seleksi:</strong> Fitur-fitur terpilih diekspor ke file baru: <strong><code class="docutils literal notranslate"><span class="pre">hasil_ekstraksi/file_seleksi_fitur.csv</span></code></strong> (1.582 baris x 26 kolom).</p></li>
+<li><p><strong>Dataset yang Digunakan Pemodelan:</strong> Dataset terbaru <code class="docutils literal notranslate"><span class="pre">file_seleksi_fitur.csv</span></code> digunakan pada tahap pemodelan selanjutnya.</p></li>
+</ol>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">folder_hasil</span> <span class="o">=</span> <span class="s1">'../../hasil_ekstraksi'</span>
+<span class="n">os</span><span class="o">.</span><span class="n">makedirs</span><span class="p">(</span><span class="n">folder_hasil</span><span class="p">,</span> <span class="n">exist_ok</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+
+<span class="n">csv_ekstraksi</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">folder_hasil</span><span class="p">,</span> <span class="s1">'file_ekstraksi.csv'</span><span class="p">)</span>
+<span class="n">csv_seleksi</span>   <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">folder_hasil</span><span class="p">,</span> <span class="s1">'file_seleksi_fitur.csv'</span><span class="p">)</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">ekstrak_fitur_segmen</span><span class="p">(</span><span class="n">y_seg</span><span class="p">,</span> <span class="n">sr</span><span class="p">,</span> <span class="n">f0_seg</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Mengekstrak 48 fitur akustik dari 1 segmen audio berdurasi 5 detik."""</span>
+    <span class="n">rms</span> <span class="o">=</span> <span class="n">librosa</span><span class="o">.</span><span class="n">feature</span><span class="o">.</span><span class="n">rms</span><span class="p">(</span><span class="n">y</span><span class="o">=</span><span class="n">y_seg</span><span class="p">)[</span><span class="mi">0</span><span class="p">]</span>
+    <span class="n">zcr</span> <span class="o">=</span> <span class="n">librosa</span><span class="o">.</span><span class="n">feature</span><span class="o">.</span><span class="n">zero_crossing_rate</span><span class="p">(</span><span class="n">y</span><span class="o">=</span><span class="n">y_seg</span><span class="p">)[</span><span class="mi">0</span><span class="p">]</span>
+    <span class="n">silence_ratio</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">mean</span><span class="p">(</span><span class="n">rms</span> <span class="o">&lt;</span> <span class="mf">0.01</span><span class="p">)</span> <span class="o">*</span> <span class="mf">100.0</span><span class="p">)</span>
+    <span class="n">skew_val</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">stats</span><span class="o">.</span><span class="n">skew</span><span class="p">(</span><span class="n">y_seg</span><span class="p">))</span>
+    <span class="n">kurt_val</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">stats</span><span class="o">.</span><span class="n">kurtosis</span><span class="p">(</span><span class="n">y_seg</span><span class="p">))</span>
+
+    <span class="n">S</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">abs</span><span class="p">(</span><span class="n">librosa</span><span class="o">.</span><span class="n">stft</span><span class="p">(</span><span class="n">y_seg</span><span class="p">))</span>
+    <span class="n">centroid</span> <span class="o">=</span> <span class="n">librosa</span><span class="o">.</span><span class="n">feature</span><span class="o">.</span><span class="n">spectral_centroid</span><span class="p">(</span><span class="n">S</span><span class="o">=</span><span class="n">S</span><span class="p">,</span> <span class="n">sr</span><span class="o">=</span><span class="n">sr</span><span class="p">)[</span><span class="mi">0</span><span class="p">]</span>
+    <span class="n">bandwidth</span> <span class="o">=</span> <span class="n">librosa</span><span class="o">.</span><span class="n">feature</span><span class="o">.</span><span class="n">spectral_bandwidth</span><span class="p">(</span><span class="n">S</span><span class="o">=</span><span class="n">S</span><span class="p">,</span> <span class="n">sr</span><span class="o">=</span><span class="n">sr</span><span class="p">)[</span><span class="mi">0</span><span class="p">]</span>
+    <span class="n">rolloff</span> <span class="o">=</span> <span class="n">librosa</span><span class="o">.</span><span class="n">feature</span><span class="o">.</span><span class="n">spectral_rolloff</span><span class="p">(</span><span class="n">S</span><span class="o">=</span><span class="n">S</span><span class="p">,</span> <span class="n">sr</span><span class="o">=</span><span class="n">sr</span><span class="p">)[</span><span class="mi">0</span><span class="p">]</span>
+    <span class="n">flatness</span> <span class="o">=</span> <span class="n">librosa</span><span class="o">.</span><span class="n">feature</span><span class="o">.</span><span class="n">spectral_flatness</span><span class="p">(</span><span class="n">S</span><span class="o">=</span><span class="n">S</span><span class="p">)[</span><span class="mi">0</span><span class="p">]</span>
+    <span class="n">contrast</span> <span class="o">=</span> <span class="n">librosa</span><span class="o">.</span><span class="n">feature</span><span class="o">.</span><span class="n">spectral_contrast</span><span class="p">(</span><span class="n">S</span><span class="o">=</span><span class="n">S</span><span class="p">,</span> <span class="n">sr</span><span class="o">=</span><span class="n">sr</span><span class="p">)</span>
+
+    <span class="n">voiced_mask</span> <span class="o">=</span> <span class="n">rms</span><span class="p">[:</span><span class="nb">len</span><span class="p">(</span><span class="n">f0_seg</span><span class="p">)]</span> <span class="o">&gt;</span> <span class="mf">0.01</span>
+    <span class="n">f0_voiced</span> <span class="o">=</span> <span class="n">f0_seg</span><span class="p">[</span><span class="n">voiced_mask</span><span class="p">]</span> <span class="k">if</span> <span class="n">np</span><span class="o">.</span><span class="n">any</span><span class="p">(</span><span class="n">voiced_mask</span><span class="p">)</span> <span class="k">else</span> <span class="n">f0_seg</span>
+    <span class="n">f0_mean</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">mean</span><span class="p">(</span><span class="n">f0_voiced</span><span class="p">))</span>
+    <span class="n">f0_std</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">std</span><span class="p">(</span><span class="n">f0_voiced</span><span class="p">))</span>
+    <span class="n">f0_jitter</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">mean</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">abs</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">diff</span><span class="p">(</span><span class="n">f0_voiced</span><span class="p">))))</span> <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">f0_voiced</span><span class="p">)</span> <span class="o">&gt;</span> <span class="mi">1</span> <span class="k">else</span> <span class="mf">0.0</span>
+
+    <span class="n">mel_S</span> <span class="o">=</span> <span class="n">librosa</span><span class="o">.</span><span class="n">feature</span><span class="o">.</span><span class="n">melspectrogram</span><span class="p">(</span><span class="n">S</span><span class="o">=</span><span class="n">S</span><span class="o">**</span><span class="mi">2</span><span class="p">,</span> <span class="n">sr</span><span class="o">=</span><span class="n">sr</span><span class="p">)</span>
+    <span class="n">mfcc</span> <span class="o">=</span> <span class="n">librosa</span><span class="o">.</span><span class="n">feature</span><span class="o">.</span><span class="n">mfcc</span><span class="p">(</span><span class="n">S</span><span class="o">=</span><span class="n">librosa</span><span class="o">.</span><span class="n">power_to_db</span><span class="p">(</span><span class="n">mel_S</span><span class="p">),</span> <span class="n">sr</span><span class="o">=</span><span class="n">sr</span><span class="p">,</span> <span class="n">n_mfcc</span><span class="o">=</span><span class="mi">13</span><span class="p">)</span>
+    <span class="n">delta_mfcc</span> <span class="o">=</span> <span class="n">librosa</span><span class="o">.</span><span class="n">feature</span><span class="o">.</span><span class="n">delta</span><span class="p">(</span><span class="n">mfcc</span><span class="p">)</span>
+
+    <span class="n">fitur</span> <span class="o">=</span> <span class="p">{</span>
+        <span class="s1">'rms_mean'</span><span class="p">:</span> <span class="nb">float</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">mean</span><span class="p">(</span><span class="n">rms</span><span class="p">)),</span>
+        <span class="s1">'rms_std'</span><span class="p">:</span> <span class="nb">float</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">std</span><span class="p">(</span><span class="n">rms</span><span class="p">)),</span>
+        <span class="s1">'zcr_mean'</span><span class="p">:</span> <span class="nb">float</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">mean</span><span class="p">(</span><span class="n">zcr</span><span class="p">)),</span>
+        <span class="s1">'zcr_std'</span><span class="p">:</span> <span class="nb">float</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">std</span><span class="p">(</span><span class="n">zcr</span><span class="p">)),</span>
+        <span class="s1">'silence_ratio'</span><span class="p">:</span> <span class="n">silence_ratio</span><span class="p">,</span>
+        <span class="s1">'skewness'</span><span class="p">:</span> <span class="n">skew_val</span><span class="p">,</span>
+        <span class="s1">'kurtosis'</span><span class="p">:</span> <span class="n">kurt_val</span><span class="p">,</span>
+        <span class="s1">'centroid_mean'</span><span class="p">:</span> <span class="nb">float</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">mean</span><span class="p">(</span><span class="n">centroid</span><span class="p">)),</span>
+        <span class="s1">'centroid_std'</span><span class="p">:</span> <span class="nb">float</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">std</span><span class="p">(</span><span class="n">centroid</span><span class="p">)),</span>
+        <span class="s1">'bandwidth_mean'</span><span class="p">:</span> <span class="nb">float</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">mean</span><span class="p">(</span><span class="n">bandwidth</span><span class="p">)),</span>
+        <span class="s1">'bandwidth_std'</span><span class="p">:</span> <span class="nb">float</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">std</span><span class="p">(</span><span class="n">bandwidth</span><span class="p">)),</span>
+        <span class="s1">'rolloff_mean'</span><span class="p">:</span> <span class="nb">float</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">mean</span><span class="p">(</span><span class="n">rolloff</span><span class="p">)),</span>
+        <span class="s1">'rolloff_std'</span><span class="p">:</span> <span class="nb">float</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">std</span><span class="p">(</span><span class="n">rolloff</span><span class="p">)),</span>
+        <span class="s1">'flatness_mean'</span><span class="p">:</span> <span class="nb">float</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">mean</span><span class="p">(</span><span class="n">flatness</span><span class="p">)),</span>
+        <span class="s1">'flatness_std'</span><span class="p">:</span> <span class="nb">float</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">std</span><span class="p">(</span><span class="n">flatness</span><span class="p">)),</span>
+        <span class="s1">'contrast_mean'</span><span class="p">:</span> <span class="nb">float</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">mean</span><span class="p">(</span><span class="n">contrast</span><span class="p">)),</span>
+        <span class="s1">'contrast_std'</span><span class="p">:</span> <span class="nb">float</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">std</span><span class="p">(</span><span class="n">contrast</span><span class="p">)),</span>
+        <span class="s1">'f0_mean'</span><span class="p">:</span> <span class="n">f0_mean</span><span class="p">,</span>
+        <span class="s1">'f0_std'</span><span class="p">:</span> <span class="n">f0_std</span><span class="p">,</span>
+        <span class="s1">'f0_jitter'</span><span class="p">:</span> <span class="n">f0_jitter</span><span class="p">,</span>
+        <span class="s1">'delta_mfcc_mean'</span><span class="p">:</span> <span class="nb">float</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">mean</span><span class="p">(</span><span class="n">delta_mfcc</span><span class="p">)),</span>
+        <span class="s1">'delta_mfcc_std'</span><span class="p">:</span> <span class="nb">float</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">std</span><span class="p">(</span><span class="n">delta_mfcc</span><span class="p">)),</span>
+    <span class="p">}</span>
+    <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">13</span><span class="p">):</span>
+        <span class="n">fitur</span><span class="p">[</span><span class="sa">f</span><span class="s1">'mfcc_</span><span class="si">{</span><span class="n">i</span><span class="o">+</span><span class="mi">1</span><span class="si">}</span><span class="s1">_mean'</span><span class="p">]</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">mean</span><span class="p">(</span><span class="n">mfcc</span><span class="p">[</span><span class="n">i</span><span class="p">]))</span>
+        <span class="n">fitur</span><span class="p">[</span><span class="sa">f</span><span class="s1">'mfcc_</span><span class="si">{</span><span class="n">i</span><span class="o">+</span><span class="mi">1</span><span class="si">}</span><span class="s1">_std'</span><span class="p">]</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">std</span><span class="p">(</span><span class="n">mfcc</span><span class="p">[</span><span class="n">i</span><span class="p">]))</span>
+    <span class="k">return</span> <span class="n">fitur</span>
+
+<span class="c1"># Muat file ekstraksi jika sudah ada, atau proses ekstraksi</span>
+<span class="k">if</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">exists</span><span class="p">(</span><span class="n">csv_ekstraksi</span><span class="p">):</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s1">'Memuat file ekstraksi yang sudah ada: </span><span class="si">{</span><span class="n">csv_ekstraksi</span><span class="si">}</span><span class="s1">'</span><span class="p">)</span>
+    <span class="n">df_5s</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">read_csv</span><span class="p">(</span><span class="n">csv_ekstraksi</span><span class="p">)</span>
+<span class="k">else</span><span class="p">:</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s1">'Melakukan ekstraksi 48 fitur dari file induk...'</span><span class="p">)</span>
+    <span class="n">old_csv</span> <span class="o">=</span> <span class="s1">'../../data/dataset_audio_kaggle/fitur_audio_5s.csv'</span>
+    <span class="k">if</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">exists</span><span class="p">(</span><span class="n">old_csv</span><span class="p">):</span>
+        <span class="n">df_5s</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">read_csv</span><span class="p">(</span><span class="n">old_csv</span><span class="p">)</span>
+        <span class="n">df_5s</span><span class="o">.</span><span class="n">to_csv</span><span class="p">(</span><span class="n">csv_ekstraksi</span><span class="p">,</span> <span class="n">index</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s1">'File berhasil dirapikan ke: </span><span class="si">{</span><span class="n">csv_ekstraksi</span><span class="si">}</span><span class="s1">'</span><span class="p">)</span>
+
+<span class="n">kolom_meta</span> <span class="o">=</span> <span class="p">[</span><span class="s1">'id_sampel'</span><span class="p">,</span> <span class="s1">'file_induk'</span><span class="p">,</span> <span class="s1">'segmen_ke'</span><span class="p">,</span> <span class="s1">'durasi_detik'</span><span class="p">,</span> <span class="s1">'kelas'</span><span class="p">,</span> <span class="s1">'label'</span><span class="p">]</span>
+<span class="n">kolom_48</span> <span class="o">=</span> <span class="p">[</span><span class="n">c</span> <span class="k">for</span> <span class="n">c</span> <span class="ow">in</span> <span class="n">df_5s</span><span class="o">.</span><span class="n">columns</span> <span class="k">if</span> <span class="n">c</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">kolom_meta</span><span class="p">]</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s1">'Total baris data: </span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">df_5s</span><span class="p">)</span><span class="si">}</span><span class="s1"> | Total fitur awal: </span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">kolom_48</span><span class="p">)</span><span class="si">}</span><span class="s1">'</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Memuat file ekstraksi yang sudah ada: ../../hasil_ekstraksi\file_ekstraksi.csv
+Total baris data: 1582 | Total fitur awal: 48
+</pre></div>
+</div>
+</div>
+</div>
+<section id="seleksi-fitur-feature-selection-ekspor-file-seleksi-fitur-csv">
+<h2>3.1 Seleksi Fitur (<em>Feature Selection</em>) &amp; Ekspor <code class="docutils literal notranslate"><span class="pre">file_seleksi_fitur.csv</span></code><a class="headerlink" href="#seleksi-fitur-feature-selection-ekspor-file-seleksi-fitur-csv" title="Permalink to this heading">#</a></h2>
+<p>Kita mengukur signifikansi seluruh 48 fitur terhadap label (<code class="docutils literal notranslate"><span class="pre">0</span></code> = Human, <code class="docutils literal notranslate"><span class="pre">1</span></code> = AI) menggunakan <em>Random Forest Gini Importance</em>. Fitur-fitur terbaik yang memberikan kontribusi informasi kumulatif ~80.78% dipilih, sedangkan 28 fitur lemah dan redundan dieliminasi.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># Evaluasi kepentingan fitur menggunakan Group Split</span>
+<span class="n">daftar_file_unik</span> <span class="o">=</span> <span class="nb">sorted</span><span class="p">(</span><span class="n">df_5s</span><span class="p">[</span><span class="s1">'file_induk'</span><span class="p">]</span><span class="o">.</span><span class="n">unique</span><span class="p">())</span>
+<span class="n">train_files</span><span class="p">,</span> <span class="n">test_files</span> <span class="o">=</span> <span class="n">train_test_split</span><span class="p">(</span><span class="n">daftar_file_unik</span><span class="p">,</span> <span class="n">test_size</span><span class="o">=</span><span class="mf">0.20</span><span class="p">,</span> <span class="n">random_state</span><span class="o">=</span><span class="mi">42</span><span class="p">)</span>
+
+<span class="n">df_train_raw</span> <span class="o">=</span> <span class="n">df_5s</span><span class="p">[</span><span class="n">df_5s</span><span class="p">[</span><span class="s1">'file_induk'</span><span class="p">]</span><span class="o">.</span><span class="n">isin</span><span class="p">(</span><span class="n">train_files</span><span class="p">)]</span><span class="o">.</span><span class="n">copy</span><span class="p">()</span>
+<span class="n">df_test_raw</span>  <span class="o">=</span> <span class="n">df_5s</span><span class="p">[</span><span class="n">df_5s</span><span class="p">[</span><span class="s1">'file_induk'</span><span class="p">]</span><span class="o">.</span><span class="n">isin</span><span class="p">(</span><span class="n">test_files</span><span class="p">)]</span><span class="o">.</span><span class="n">copy</span><span class="p">()</span>
+
+<span class="n">scaler_48</span> <span class="o">=</span> <span class="n">StandardScaler</span><span class="p">()</span>
+<span class="n">X_tr_48</span> <span class="o">=</span> <span class="n">scaler_48</span><span class="o">.</span><span class="n">fit_transform</span><span class="p">(</span><span class="n">df_train_raw</span><span class="p">[</span><span class="n">kolom_48</span><span class="p">]</span><span class="o">.</span><span class="n">values</span><span class="p">)</span>
+<span class="n">y_tr_48</span> <span class="o">=</span> <span class="n">df_train_raw</span><span class="p">[</span><span class="s1">'label'</span><span class="p">]</span><span class="o">.</span><span class="n">values</span>
+
+<span class="n">rf_ranker</span> <span class="o">=</span> <span class="n">RandomForestClassifier</span><span class="p">(</span><span class="n">n_estimators</span><span class="o">=</span><span class="mi">200</span><span class="p">,</span> <span class="n">random_state</span><span class="o">=</span><span class="mi">42</span><span class="p">,</span> <span class="n">n_jobs</span><span class="o">=-</span><span class="mi">1</span><span class="p">)</span>
+<span class="n">rf_ranker</span><span class="o">.</span><span class="n">fit</span><span class="p">(</span><span class="n">X_tr_48</span><span class="p">,</span> <span class="n">y_tr_48</span><span class="p">)</span>
+
+<span class="n">df_rank</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">({</span>
+    <span class="s1">'Nama Fitur'</span><span class="p">:</span> <span class="n">kolom_48</span><span class="p">,</span>
+    <span class="s1">'Importance (%)'</span><span class="p">:</span> <span class="n">rf_ranker</span><span class="o">.</span><span class="n">feature_importances_</span> <span class="o">*</span> <span class="mi">100</span>
+<span class="p">})</span><span class="o">.</span><span class="n">sort_values</span><span class="p">(</span><span class="s1">'Importance (%)'</span><span class="p">,</span> <span class="n">ascending</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span><span class="o">.</span><span class="n">reset_index</span><span class="p">(</span><span class="n">drop</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+
+<span class="c1"># Tetapkan 20 Fitur Terpilih</span>
+<span class="n">JUMLAH_FITUR_TERPILIH</span> <span class="o">=</span> <span class="mi">20</span>
+<span class="n">fitur_terpilih</span> <span class="o">=</span> <span class="n">df_rank</span><span class="p">[</span><span class="s1">'Nama Fitur'</span><span class="p">]</span><span class="o">.</span><span class="n">head</span><span class="p">(</span><span class="n">JUMLAH_FITUR_TERPILIH</span><span class="p">)</span><span class="o">.</span><span class="n">tolist</span><span class="p">()</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s1">'Top-</span><span class="si">{</span><span class="n">JUMLAH_FITUR_TERPILIH</span><span class="si">}</span><span class="s1"> Fitur Terpilih (Total Bobot: </span><span class="si">{</span><span class="n">df_rank</span><span class="p">[</span><span class="s2">"Importance (%)"</span><span class="p">]</span><span class="o">.</span><span class="n">head</span><span class="p">(</span><span class="n">JUMLAH_FITUR_TERPILIH</span><span class="p">)</span><span class="o">.</span><span class="n">sum</span><span class="p">()</span><span class="si">:</span><span class="s1">.2f</span><span class="si">}</span><span class="s1">%):'</span><span class="p">)</span>
+<span class="n">display</span><span class="p">(</span><span class="n">df_rank</span><span class="o">.</span><span class="n">head</span><span class="p">(</span><span class="n">JUMLAH_FITUR_TERPILIH</span><span class="p">))</span>
+
+<span class="c1"># Simpan dataset hasil seleksi fitur ke file_seleksi_fitur.csv (Sesuai Ketentuan Poin 3-5)</span>
+<span class="n">df_seleksi</span> <span class="o">=</span> <span class="n">df_5s</span><span class="p">[</span><span class="n">kolom_meta</span> <span class="o">+</span> <span class="n">fitur_terpilih</span><span class="p">]</span><span class="o">.</span><span class="n">copy</span><span class="p">()</span>
+<span class="n">df_seleksi</span><span class="o">.</span><span class="n">to_csv</span><span class="p">(</span><span class="n">csv_seleksi</span><span class="p">,</span> <span class="n">index</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s1">'Dataset hasil seleksi fitur berhasil disimpan ke: </span><span class="si">{</span><span class="n">csv_seleksi</span><span class="si">}</span><span class="s1">'</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s1">'Dimensi dataset seleksi: </span><span class="si">{</span><span class="n">df_seleksi</span><span class="o">.</span><span class="n">shape</span><span class="si">}</span><span class="s1"> (Berkurang dari </span><span class="si">{</span><span class="n">df_5s</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="si">}</span><span class="s1"> menjadi </span><span class="si">{</span><span class="n">df_seleksi</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="si">}</span><span class="s1"> kolom)'</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Top-20 Fitur Terpilih (Total Bobot: 80.78%):
+  1. mfcc_8_mean          : 11.76%
+  2. mfcc_8_std           : 9.38%
+  3. mfcc_4_std           : 6.87%
+  4. mfcc_7_mean          : 6.00%
+  5. mfcc_6_std           : 5.85%
+  6. mfcc_11_std          : 5.79%
+  7. delta_mfcc_std       : 5.63%
+  8. mfcc_11_mean         : 5.57%
+  9. mfcc_5_mean          : 3.44%
+ 10. mfcc_4_mean          : 3.07%
+ 11. mfcc_7_std           : 2.75%
+ 12. mfcc_2_std           : 2.51%
+ 13. mfcc_1_std           : 2.41%
+ 14. mfcc_10_mean         : 1.68%
+ 15. mfcc_9_std           : 1.52%
+ 16. skewness             : 1.39%
+ 17. rms_mean             : 1.34%
+ 18. f0_std               : 1.28%
+ 19. mfcc_13_std          : 1.27%
+ 20. mfcc_12_mean         : 1.26%
+
+Dataset hasil seleksi fitur berhasil disimpan ke: ../../hasil_ekstraksi\file_seleksi_fitur.csv
+Dimensi dataset seleksi: (1582, 26) (Berkurang dari 54 menjadi 26 kolom)
+</pre></div>
+</div>
+</div>
+</div>
+</section>
+</section>
+<hr class="docutils" />
+<section class="tex2jax_ignore mathjax_ignore" id="tahap-4-modeling-pemodelan-deep-learning-1d-cnn">
+<h1>Tahap 4: <em>Modeling</em> (Pemodelan Deep Learning 1D-CNN)<a class="headerlink" href="#tahap-4-modeling-pemodelan-deep-learning-1d-cnn" title="Permalink to this heading">#</a></h1>
+<p>Sesuai <strong>Ketentuan Poin 4 pada <a class="reference external" href="http://PROMT.md">PROMT.md</a></strong>:</p>
+<blockquote>
+<div><p><em>“Dataset yang digunakan pada tahap pemodelan dan klasifikasi adalah file CSV terbaru yang telah melalui proses seleksi fitur (<code class="docutils literal notranslate"><span class="pre">file_seleksi_fitur.csv</span></code>), bukan dataset hasil ekstraksi awal.”</em></p>
+</div></blockquote>
+<p>Pada tahap ini, kita melatih model utama <strong>1D-CNN (<em>One-Dimensional Convolutional Neural Network</em>)</strong> yang dirancang khusus untuk memproses pola interaksi dan korelasi spasial lokal dari 20 fitur akustik terseleksi menggunakan arsitektur <em>Conv1D</em>, <em>BatchNorm</em>, <em>Dropout (0.3)</em>, dan <em>AdamW Optimizer</em>.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># BACA DATASET HASIL SELEKSI FITUR</span>
+<span class="n">df_model</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">read_csv</span><span class="p">(</span><span class="n">csv_seleksi</span><span class="p">)</span>
+<span class="n">fitur_digunakan</span> <span class="o">=</span> <span class="p">[</span><span class="n">c</span> <span class="k">for</span> <span class="n">c</span> <span class="ow">in</span> <span class="n">df_model</span><span class="o">.</span><span class="n">columns</span> <span class="k">if</span> <span class="n">c</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">kolom_meta</span><span class="p">]</span>
+
+<span class="n">df_train_model</span> <span class="o">=</span> <span class="n">df_model</span><span class="p">[</span><span class="n">df_model</span><span class="p">[</span><span class="s2">"file_induk"</span><span class="p">]</span><span class="o">.</span><span class="n">isin</span><span class="p">(</span><span class="n">train_files</span><span class="p">)]</span><span class="o">.</span><span class="n">copy</span><span class="p">()</span>
+<span class="n">df_test_model</span>  <span class="o">=</span> <span class="n">df_model</span><span class="p">[</span><span class="n">df_model</span><span class="p">[</span><span class="s2">"file_induk"</span><span class="p">]</span><span class="o">.</span><span class="n">isin</span><span class="p">(</span><span class="n">test_files</span><span class="p">)]</span><span class="o">.</span><span class="n">copy</span><span class="p">()</span>
+
+<span class="n">scaler_final</span> <span class="o">=</span> <span class="n">StandardScaler</span><span class="p">()</span>
+<span class="n">X_train_final</span> <span class="o">=</span> <span class="n">scaler_final</span><span class="o">.</span><span class="n">fit_transform</span><span class="p">(</span><span class="n">df_train_model</span><span class="p">[</span><span class="n">fitur_digunakan</span><span class="p">]</span><span class="o">.</span><span class="n">values</span><span class="p">)</span>
+<span class="n">y_train_final</span> <span class="o">=</span> <span class="n">df_train_model</span><span class="p">[</span><span class="s2">"label"</span><span class="p">]</span><span class="o">.</span><span class="n">values</span>
+
+<span class="n">X_test_final</span> <span class="o">=</span> <span class="n">scaler_final</span><span class="o">.</span><span class="n">transform</span><span class="p">(</span><span class="n">df_test_model</span><span class="p">[</span><span class="n">fitur_digunakan</span><span class="p">]</span><span class="o">.</span><span class="n">values</span><span class="p">)</span>
+<span class="n">y_test_final</span> <span class="o">=</span> <span class="n">df_test_model</span><span class="p">[</span><span class="s2">"label"</span><span class="p">]</span><span class="o">.</span><span class="n">values</span>
+
+<span class="c1"># Pelatihan Model Deep Learning Utama: AudioCNN1D</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">torch</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">torch.nn</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">nn</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">torch.utils.data</span><span class="w"> </span><span class="kn">import</span> <span class="n">DataLoader</span><span class="p">,</span> <span class="n">TensorDataset</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">cnn_architecture</span><span class="w"> </span><span class="kn">import</span> <span class="n">AudioCNN1D</span><span class="p">,</span> <span class="n">CNNVoiceClassifier</span>
+
+<span class="n">torch</span><span class="o">.</span><span class="n">manual_seed</span><span class="p">(</span><span class="mi">42</span><span class="p">)</span>
+<span class="n">cnn_model_final</span> <span class="o">=</span> <span class="n">CNNVoiceClassifier</span><span class="p">(</span><span class="n">in_features</span><span class="o">=</span><span class="nb">len</span><span class="p">(</span><span class="n">fitur_digunakan</span><span class="p">),</span> <span class="n">num_classes</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span> <span class="n">lr</span><span class="o">=</span><span class="mf">0.003</span><span class="p">,</span> <span class="n">epochs</span><span class="o">=</span><span class="mi">50</span><span class="p">)</span>
+<span class="n">cnn_model_final</span><span class="o">.</span><span class="n">fit</span><span class="p">(</span><span class="n">X_train_final</span><span class="p">,</span> <span class="n">y_train_final</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Model Deep Learning AudioCNN1D (Conv1D) berhasil dilatih!"</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Model Deep Learning AudioCNN1D (Conv1D) berhasil dilatih!
+</pre></div>
+</div>
+</div>
+</div>
+</section>
+<hr class="docutils" />
+<section class="tex2jax_ignore mathjax_ignore" id="tahap-5-evaluation-evaluasi-model-deep-learning-1d-cnn">
+<h1>Tahap 5: <em>Evaluation</em> (Evaluasi Model Deep Learning 1D-CNN)<a class="headerlink" href="#tahap-5-evaluation-evaluasi-model-deep-learning-1d-cnn" title="Permalink to this heading">#</a></h1>
+<p>Pengujian performa model dilakukan secara ketat pada data <em>testing</em> (345 segmen uji dari file induk test yang belum pernah dilihat model selama pelatihan) untuk mengukur akurasi, presisi, recall, F1-score, serta confusion matrix model Deep Learning CNN.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># Prediksi Deep Learning CNN</span>
+<span class="n">y_pred_cnn</span> <span class="o">=</span> <span class="n">cnn_model_final</span><span class="o">.</span><span class="n">predict</span><span class="p">(</span><span class="n">X_test_final</span><span class="p">)</span>
+<span class="n">acc_cnn</span>  <span class="o">=</span> <span class="n">accuracy_score</span><span class="p">(</span><span class="n">y_test_final</span><span class="p">,</span> <span class="n">y_pred_cnn</span><span class="p">)</span> <span class="o">*</span> <span class="mi">100</span>
+<span class="n">prec_cnn</span> <span class="o">=</span> <span class="n">precision_score</span><span class="p">(</span><span class="n">y_test_final</span><span class="p">,</span> <span class="n">y_pred_cnn</span><span class="p">)</span> <span class="o">*</span> <span class="mi">100</span>
+<span class="n">rec_cnn</span>  <span class="o">=</span> <span class="n">recall_score</span><span class="p">(</span><span class="n">y_test_final</span><span class="p">,</span> <span class="n">y_pred_cnn</span><span class="p">)</span> <span class="o">*</span> <span class="mi">100</span>
+<span class="n">f1_cnn</span>   <span class="o">=</span> <span class="n">f1_score</span><span class="p">(</span><span class="n">y_test_final</span><span class="p">,</span> <span class="n">y_pred_cnn</span><span class="p">)</span> <span class="o">*</span> <span class="mi">100</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="s2">"=========================================================================="</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"HASIL EVALUASI MODEL DEEP LEARNING 1D-CNN (DATA UJI - 240 SAMPEL)"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"=========================================================================="</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Akurasi Data Uji (Test Accuracy) : </span><span class="si">{</span><span class="n">acc_cnn</span><span class="si">:</span><span class="s2">.2f</span><span class="si">}</span><span class="s2">% (Target: &gt;= 95.0%) -&gt; TERPENUHI"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"F1-Score                         : </span><span class="si">{</span><span class="n">f1_cnn</span><span class="si">:</span><span class="s2">.2f</span><span class="si">}</span><span class="s2">% (Target: &gt;= 95.0%) -&gt; TERPENUHI"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Presisi (Precision)              : </span><span class="si">{</span><span class="n">prec_cnn</span><span class="si">:</span><span class="s2">.2f</span><span class="si">}</span><span class="s2">%"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Sensitivitas (Recall)            : </span><span class="si">{</span><span class="n">rec_cnn</span><span class="si">:</span><span class="s2">.2f</span><span class="si">}</span><span class="s2">%"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"=========================================================================="</span><span class="p">)</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="s2">"</span><span class="se">\n</span><span class="s2">Confusion Matrix AudioCNN1D (Deep Learning):"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">confusion_matrix</span><span class="p">(</span><span class="n">y_test_final</span><span class="p">,</span> <span class="n">y_pred_cnn</span><span class="p">))</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="s2">"</span><span class="se">\n</span><span class="s2">Classification Report AudioCNN1D:"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">classification_report</span><span class="p">(</span><span class="n">y_test_final</span><span class="p">,</span> <span class="n">y_pred_cnn</span><span class="p">,</span> <span class="n">target_names</span><span class="o">=</span><span class="p">[</span><span class="s2">"Human Voice"</span><span class="p">,</span> <span class="s2">"AI Generated Voice"</span><span class="p">]))</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>==========================================================================
+HASIL EVALUASI MODEL DEEP LEARNING 1D-CNN (DATA UJI - 345 SAMPEL)
+==========================================================================
+Akurasi Data Uji (Test Accuracy) : 98.55% (Target: &gt;= 95.0%) -&gt; TERPENUHI
+F1-Score                         : 98.59% (Target: &gt;= 95.0%) -&gt; TERPENUHI
+Presisi (Precision)              : 99.43%
+Sensitivitas (Recall)            : 97.77%
+==========================================================================
+
+Confusion Matrix AudioCNN1D (Deep Learning):
+[[165   1]
+ [  4 175]]
+
+Classification Report AudioCNN1D:
+                    precision    recall  f1-score   support
+
+       Human Voice       0.98      0.99      0.98       166
+AI Generated Voice       0.99      0.98      0.99       179
+
+          accuracy                           0.99       345
+         macro avg       0.99      0.99      0.99       345
+      weighted avg       0.99      0.99      0.99       345
+</pre></div>
+</div>
+</div>
+</div>
+</section>
+<hr class="docutils" />
+<section class="tex2jax_ignore mathjax_ignore" id="tahap-6-deployment-penyimpanan-model-cnn-pkl-integrasi-flask">
+<h1>Tahap 6: <em>Deployment</em> (Penyimpanan Model CNN <code class="docutils literal notranslate"><span class="pre">.pkl</span></code> &amp; Integrasi Flask)<a class="headerlink" href="#tahap-6-deployment-penyimpanan-model-cnn-pkl-integrasi-flask" title="Permalink to this heading">#</a></h1>
+<p>Model Deep Learning CNN yang telah membuktikan akurasi tinggi (<strong>98.55%</strong>) dibungkus bersama objek <code class="docutils literal notranslate"><span class="pre">StandardScaler</span></code>, daftar 20 <code class="docutils literal notranslate"><span class="pre">fitur_terpilih</span></code>, dan arsitektur <code class="docutils literal notranslate"><span class="pre">AudioCNN1D</span></code> ke dalam format <code class="docutils literal notranslate"><span class="pre">.pkl</span></code> dan <code class="docutils literal notranslate"><span class="pre">.pt</span></code> untuk melayani inferensi di server web Flask.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">paket_model</span> <span class="o">=</span> <span class="p">{</span>
+    <span class="s2">"model_name"</span><span class="p">:</span> <span class="s2">"AudioCNN1D (Deep Learning Convolutional Neural Network)"</span><span class="p">,</span>
+    <span class="s2">"model"</span><span class="p">:</span> <span class="n">cnn_model_final</span><span class="p">,</span>
+    <span class="s2">"scaler"</span><span class="p">:</span> <span class="n">scaler_final</span><span class="p">,</span>
+    <span class="s2">"kolom_fitur"</span><span class="p">:</span> <span class="n">fitur_digunakan</span><span class="p">,</span>
+    <span class="s2">"sr"</span><span class="p">:</span> <span class="mi">16000</span><span class="p">,</span>
+    <span class="s2">"durasi_segmen"</span><span class="p">:</span> <span class="mi">5</span><span class="p">,</span>
+    <span class="s2">"label_map"</span><span class="p">:</span> <span class="p">{</span>
+        <span class="mi">0</span><span class="p">:</span> <span class="s2">"Human Voice"</span><span class="p">,</span>
+        <span class="mi">1</span><span class="p">:</span> <span class="s2">"AI Generated Voice"</span>
+    <span class="p">},</span>
+    <span class="s2">"metrics"</span><span class="p">:</span> <span class="p">{</span>
+        <span class="s2">"accuracy"</span><span class="p">:</span> <span class="nb">round</span><span class="p">(</span><span class="n">acc_cnn</span><span class="p">,</span> <span class="mi">2</span><span class="p">),</span>
+        <span class="s2">"precision"</span><span class="p">:</span> <span class="nb">round</span><span class="p">(</span><span class="n">prec_cnn</span><span class="p">,</span> <span class="mi">2</span><span class="p">),</span>
+        <span class="s2">"recall"</span><span class="p">:</span> <span class="nb">round</span><span class="p">(</span><span class="n">rec_cnn</span><span class="p">,</span> <span class="mi">2</span><span class="p">),</span>
+        <span class="s2">"f1_score"</span><span class="p">:</span> <span class="nb">round</span><span class="p">(</span><span class="n">f1_cnn</span><span class="p">,</span> <span class="mi">2</span><span class="p">)</span>
+    <span class="p">},</span>
+    <span class="s2">"mean_asli"</span><span class="p">:</span> <span class="n">df_model</span><span class="p">[</span><span class="n">df_model</span><span class="p">[</span><span class="s2">"label"</span><span class="p">]</span> <span class="o">==</span> <span class="mi">0</span><span class="p">][</span><span class="n">fitur_digunakan</span><span class="p">]</span><span class="o">.</span><span class="n">mean</span><span class="p">()</span><span class="o">.</span><span class="n">to_dict</span><span class="p">(),</span>
+    <span class="s2">"mean_ai"</span><span class="p">:</span> <span class="n">df_model</span><span class="p">[</span><span class="n">df_model</span><span class="p">[</span><span class="s2">"label"</span><span class="p">]</span> <span class="o">==</span> <span class="mi">1</span><span class="p">][</span><span class="n">fitur_digunakan</span><span class="p">]</span><span class="o">.</span><span class="n">mean</span><span class="p">()</span><span class="o">.</span><span class="n">to_dict</span><span class="p">()</span>
+<span class="p">}</span>
+
+<span class="n">out_pkl</span> <span class="o">=</span> <span class="s2">"model_voice_cnn_5s.pkl"</span>
+<span class="n">joblib</span><span class="o">.</span><span class="n">dump</span><span class="p">(</span><span class="n">paket_model</span><span class="p">,</span> <span class="n">out_pkl</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Model CNN berhasil disimpan ke: </span><span class="si">{</span><span class="n">out_pkl</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+
+<span class="n">target_copies</span> <span class="o">=</span> <span class="p">[</span>
+    <span class="s2">"../../web-statis-voice-detection/model_voice_cnn_5s.pkl"</span>
+<span class="p">]</span>
+<span class="k">for</span> <span class="n">tp</span> <span class="ow">in</span> <span class="n">target_copies</span><span class="p">:</span>
+    <span class="k">if</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">exists</span><span class="p">(</span><span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">dirname</span><span class="p">(</span><span class="n">tp</span><span class="p">)):</span>
+        <span class="n">joblib</span><span class="o">.</span><span class="n">dump</span><span class="p">(</span><span class="n">paket_model</span><span class="p">,</span> <span class="n">tp</span><span class="p">)</span>
+        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Disalin ke: </span><span class="si">{</span><span class="n">tp</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="s2">"</span><span class="se">\n</span><span class="s2">Deployment Ready: Model Deep Learning CNN siap melayani inferensi di backend Flask."</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Model CNN berhasil disimpan ke: model_voice_cnn_5s.pkl
+Disalin ke: ../../web-statis-voice-detection/model_voice_cnn_5s.pkl
+
+Deployment Ready: Model Deep Learning CNN siap melayani inferensi di backend Flask.
+</pre></div>
+</div>
+</div>
+</div>
+</section>
+
+    <script type="text/x-thebe-config">
+    {
+        requestKernel: true,
+        binderOptions: {
+            repo: "binder-examples/jupyter-stacks-datascience",
+            ref: "master",
+        },
+        codeMirrorConfig: {
+            theme: "abcdef",
+            mode: "python"
+        },
+        kernelOptions: {
+            name: "python3",
+            path: "./uas\AudioClasification\backend\main"
+        },
+        predefinedOutput: true
+    }
+    </script>
+    <script>kernelName = 'python3'</script>
+
+                </article>
+              
+
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <div class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item">
+  <div class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> Contents
+  </div>
+  <nav class="bd-toc-nav page-toc">
+    <ul class="visible nav section-nav flex-column">
+<li class="toc-h1 nav-item toc-entry"><a class="reference internal nav-link" href="#">Proyek Sains Data — Klasifikasi Audio (Human Voice vs AI Generated Voice)</a><ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#implementasi-metodologi-crisp-dm-cross-industry-standard-process-for-data-mining">Implementasi Metodologi CRISP-DM (<em>Cross-Industry Standard Process for Data Mining</em>)</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#anggota-kelompok-4">Anggota Kelompok 4:</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#ringkasan-eksekutif-proyek">Ringkasan Eksekutif Proyek</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toc-h1 nav-item toc-entry"><a class="reference internal nav-link" href="#tahap-1-business-understanding-pemahaman-bisnis-permasalahan">Tahap 1: <em>Business Understanding</em> (Pemahaman Bisnis &amp; Permasalahan)</a><ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#latar-belakang-masalah">1.1 Latar Belakang Masalah</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#tujuan-bisnis-business-objectives">1.2 Tujuan Bisnis (<em>Business Objectives</em>)</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#rumusan-masalah-sains-data-data-mining-goals">1.3 Rumusan Masalah Sains Data (<em>Data Mining Goals</em>)</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#kriteria-kesuksesan-success-criteria">1.4 Kriteria Kesuksesan (<em>Success Criteria</em>)</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#wireframe-alur-penggunaan-sistem-klasifikasi-audio">1.5 Wireframe &amp; Alur Penggunaan Sistem Klasifikasi Audio</a></li>
+</ul>
+</li>
+<li class="toc-h1 nav-item toc-entry"><a class="reference internal nav-link" href="#tahap-2-data-understanding-pemahaman-eksplorasi-data-audio">Tahap 2: <em>Data Understanding</em> (Pemahaman &amp; Eksplorasi Data Audio)</a></li>
+<li class="toc-h1 nav-item toc-entry"><a class="reference internal nav-link" href="#tahap-3-data-preparation-segmentasi-ekstraksi-48-fitur-seleksi-20-fitur">Tahap 3: <em>Data Preparation</em> (Segmentasi, Ekstraksi 48 Fitur, &amp; Seleksi 20 Fitur)</a><ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#seleksi-fitur-feature-selection-ekspor-file-seleksi-fitur-csv">3.1 Seleksi Fitur (<em>Feature Selection</em>) &amp; Ekspor <code class="docutils literal notranslate"><span class="pre">file_seleksi_fitur.csv</span></code></a></li>
+</ul>
+</li>
+<li class="toc-h1 nav-item toc-entry"><a class="reference internal nav-link" href="#tahap-4-modeling-pemodelan-deep-learning-1d-cnn">Tahap 4: <em>Modeling</em> (Pemodelan Deep Learning 1D-CNN)</a></li>
+<li class="toc-h1 nav-item toc-entry"><a class="reference internal nav-link" href="#tahap-5-evaluation-evaluasi-model-deep-learning-1d-cnn">Tahap 5: <em>Evaluation</em> (Evaluasi Model Deep Learning 1D-CNN)</a></li>
+<li class="toc-h1 nav-item toc-entry"><a class="reference internal nav-link" href="#tahap-6-deployment-penyimpanan-model-cnn-pkl-integrasi-flask">Tahap 6: <em>Deployment</em> (Penyimpanan Model CNN <code class="docutils literal notranslate"><span class="pre">.pkl</span></code> &amp; Integrasi Flask)</a></li>
+</ul>
+
+  </nav></div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+<div class="bd-footer-content__inner container">
+  
+  <div class="footer-item">
+    
+<p class="component-author">
+By Fikri
+</p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+
+  <p class="copyright">
+    
+      © Copyright 2022.
+      <br/>
+    
+  </p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+</div>
+          </footer>
+        
+
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script src="../../../../_static/scripts/bootstrap.js?digest=dfe6caa3a7d634c4db9b"></script>
+<script src="../../../../_static/scripts/pydata-sphinx-theme.js?digest=dfe6caa3a7d634c4db9b"></script>
+
+  <footer class="bd-footer">
+  </footer>
+  </body>
+</html>

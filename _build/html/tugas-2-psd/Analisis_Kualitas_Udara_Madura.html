@@ -1,0 +1,649 @@
+
+
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="generator" content="Docutils 0.18.1: http://docutils.sourceforge.net/" />
+
+    <title>Laporan Tugas Pertemuan 2: Migrasi Data Cloud, Analisis Statistik KNIME, dan Web Deployment &#8212; Portofolio Proyek Sains Data</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../_static/styles/theme.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+<link href="../_static/styles/bootstrap.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+<link href="../_static/styles/pydata-sphinx-theme.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+
+  
+  <link href="../_static/vendor/fontawesome/6.5.2/css/all.min.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+  <link rel="preload" as="font" type="font/woff2" crossorigin href="../_static/vendor/fontawesome/6.5.2/webfonts/fa-solid-900.woff2" />
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../_static/vendor/fontawesome/6.5.2/webfonts/fa-brands-400.woff2" />
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../_static/vendor/fontawesome/6.5.2/webfonts/fa-regular-400.woff2" />
+
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css" />
+    <link rel="stylesheet" href="../_static/styles/sphinx-book-theme.css?digest=14f4ca6b54d191a8c7657f6c759bf11a5fb86285" type="text/css" />
+    <link rel="stylesheet" type="text/css" href="../_static/togglebutton.css" />
+    <link rel="stylesheet" type="text/css" href="../_static/copybutton.css" />
+    <link rel="stylesheet" type="text/css" href="../_static/mystnb.4510f1fc1dee50b3e5859aac5469c37c29e427902b24a333a5f9fcb2f0b3ac41.css" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-thebe.css" />
+    <link rel="stylesheet" type="text/css" href="../_static/design-style.4045f2051d55cab465a707391d5b2007.min.css" />
+  
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=dfe6caa3a7d634c4db9b" />
+<link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=dfe6caa3a7d634c4db9b" />
+  <script src="../_static/vendor/fontawesome/6.5.2/js/all.min.js?digest=dfe6caa3a7d634c4db9b"></script>
+
+    <script data-url_root="../" id="documentation_options" src="../_static/documentation_options.js"></script>
+    <script src="../_static/jquery.js"></script>
+    <script src="../_static/underscore.js"></script>
+    <script src="../_static/_sphinx_javascript_frameworks_compat.js"></script>
+    <script src="../_static/doctools.js"></script>
+    <script src="../_static/clipboard.min.js"></script>
+    <script src="../_static/copybutton.js"></script>
+    <script src="../_static/scripts/sphinx-book-theme.js?digest=5a5c038af52cf7bc1a1ec88eea08e6366ee68824"></script>
+    <script>let toggleHintShow = 'Click to show';</script>
+    <script>let toggleHintHide = 'Click to hide';</script>
+    <script>let toggleOpenOnPrint = 'true';</script>
+    <script src="../_static/togglebutton.js"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script src="../_static/design-tabs.js"></script>
+    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"
+const thebe_selector = ".thebe,.cell"
+const thebe_selector_input = "pre"
+const thebe_selector_output = ".output, .cell_output"
+</script>
+    <script async="async" src="../_static/sphinx-thebe.js"></script>
+    <script>window.MathJax = {"options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
+    <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'tugas-2-psd/Analisis_Kualitas_Udara_Madura';</script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="LAPORAN ANALISIS DATA KUALITAS UDARA KECAMATAN PAKONG (KONSENTRASI CO)" href="../tugas-psd-3/analisis-co-pamekasan.html" />
+    <link rel="prev" title="Analisis Kualitas Udara — Wilayah Studi (Madura, Jawa Timur)" href="../analisis-kualitas-udara-madura/notebooks/Analisis_Kualitas_Udara_Madura.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="en"/>
+  </head>
+  
+  
+  <body data-bs-spy="scroll" data-bs-target=".bd-toc-nav" data-offset="180" data-bs-root-margin="0px 0px -60%" data-default-mode="">
+
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+
+  
+  <input type="checkbox"
+          class="sidebar-toggle"
+          id="pst-primary-sidebar-checkbox"/>
+  <label class="overlay overlay-primary" for="pst-primary-sidebar-checkbox"></label>
+  
+  <input type="checkbox"
+          class="sidebar-toggle"
+          id="pst-secondary-sidebar-checkbox"/>
+  <label class="overlay overlay-secondary" for="pst-secondary-sidebar-checkbox"></label>
+  
+  <div class="search-button__wrapper">
+    <div class="search-button__overlay"></div>
+    <div class="search-button__search-container">
+<form class="bd-search d-flex align-items-center"
+      action="../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         id="search-input"
+         placeholder="Search this book..."
+         aria-label="Search this book..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form></div>
+  </div>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <div class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+    
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../intro.html">
+  
+  
+  
+  
+  
+  
+    <p class="title logo__title">Portofolio Proyek Sains Data</p>
+  
+</a></div>
+        <div class="sidebar-primary-item"><nav class="bd-links" id="bd-docs-nav" aria-label="Main">
+    <div class="bd-toc-item navbar-nav active">
+        
+        <ul class="nav bd-sidenav bd-sidenav__home-link">
+            <li class="toctree-l1">
+                <a class="reference internal" href="../intro.html">
+                    Portofolio Proyek Sains Data (PSD)
+                </a>
+            </li>
+        </ul>
+        <ul class="current nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../analisis-kualitas-udara-madura/notebooks/Analisis_Kualitas_Udara_Madura.html">Analisis Kualitas Udara Madura</a></li>
+<li class="toctree-l1 current active"><a class="current reference internal" href="#">Tugas 2: Kualitas Udara Madura</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../tugas-psd-3/analisis-co-pamekasan.html">Tugas 3: Analisis CO Pamekasan</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../tugas-psd-4/analisis_kualitas_udara_pca_kmeans_visualisasi_19_dimensi.html">Tugas 4: PCA &amp; K-Means (19 Dimensi)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../uas/AudioClasification/README.html">UAS: Audio Classification</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../uas/ProjectImageClasification/README.html">UAS: Image Classification</a></li>
+</ul>
+
+    </div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+  </div>
+  
+  <div id="rtd-footer-container"></div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+
+<div class="sbt-scroll-pixel-helper"></div>
+
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item"><label class="sidebar-toggle primary-toggle btn btn-sm" for="__primary" title="Toggle primary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <span class="fa-solid fa-bars"></span>
+</label></div>
+      
+    </div>
+  
+  
+    <div class="header-article-items__end">
+      
+        <div class="header-article-item">
+
+<div class="article-header-buttons">
+
+
+
+
+
+<div class="dropdown dropdown-download-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Download this page">
+    <i class="fas fa-download"></i>
+  </button>
+  <ul class="dropdown-menu">
+      
+      
+      
+      <li><a href="../_sources/tugas-2-psd/Analisis_Kualitas_Udara_Madura.ipynb" target="_blank"
+   class="btn btn-sm btn-download-source-button dropdown-item"
+   title="Download source file"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file"></i>
+  </span>
+<span class="btn__text-container">.ipynb</span>
+</a>
+</li>
+      
+      
+      
+      
+      <li>
+<button onclick="window.print()"
+  class="btn btn-sm btn-download-pdf-button dropdown-item"
+  title="Print to PDF"
+  data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file-pdf"></i>
+  </span>
+<span class="btn__text-container">.pdf</span>
+</button>
+</li>
+      
+  </ul>
+</div>
+
+
+
+
+<button onclick="toggleFullScreen()"
+  class="btn btn-sm btn-fullscreen-button"
+  title="Fullscreen mode"
+  data-bs-placement="bottom" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-expand"></i>
+  </span>
+
+</button>
+
+
+
+<script>
+document.write(`
+  <button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button" title="light/dark" aria-label="light/dark" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto"></i>
+  </button>
+`);
+</script>
+
+
+<script>
+document.write(`
+  <button class="btn btn-sm pst-navbar-icon search-button search-button__button" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass fa-lg"></i>
+  </button>
+`);
+</script>
+<label class="sidebar-toggle secondary-toggle btn btn-sm" for="__secondary"title="Toggle secondary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <span class="fa-solid fa-list"></span>
+</label>
+</div></div>
+      
+    </div>
+  
+</div>
+</div>
+              
+              
+
+<div id="jb-print-docs-body" class="onlyprint">
+    <h1>Laporan Tugas Pertemuan 2: Migrasi Data Cloud, Analisis Statistik KNIME, dan Web Deployment</h1>
+    <!-- Table of contents -->
+    <div id="print-main-content">
+        <div id="jb-print-toc">
+            
+            <div>
+                <h2> Contents </h2>
+            </div>
+            <nav aria-label="Page">
+                <ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#ringkasan-tugas">Ringkasan Tugas</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#migrasi-data-csv-ke-cloud-database-aiven-postgresql">1. Migrasi Data CSV ke Cloud Database (Aiven PostgreSQL)</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#langkah-langkah-migrasi-data">Langkah-Langkah Migrasi Data:</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#screenshot-langkah-1-aiven-database">📸 Screenshot Langkah 1 (Aiven &amp; Database):</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#penjelasan-properti-statistik-hasil-knime">3. Penjelasan Properti Statistik Hasil KNIME</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#contoh-perhitungan-properti-statistik">4. Contoh Perhitungan Properti Statistik</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#sample-data-n-7">Sample Data (<span class="math notranslate nohighlight">\(N = 7\)</span>):</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#minimum-min-maksimum-max">1. Minimum (Min) &amp; Maksimum (Max)</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#mean-rata-rata">2. Mean (Rata-Rata)</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#median-nilai-tengah">3. Median (Nilai Tengah)</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#standar-deviasi-sampel">4. Standar Deviasi (Sampel)</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#skewness-kemiringan">5. Skewness (Kemiringan)</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#kurtosis-keruncingan">6. Kurtosis (Keruncingan)</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#no-missing-unlimited-unlimited">7. No. Missing, +Unlimited, -Unlimited</a></li>
+</ul>
+</li>
+</ul>
+            </nav>
+        </div>
+    </div>
+</div>
+
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section class="tex2jax_ignore mathjax_ignore" id="laporan-tugas-pertemuan-2-migrasi-data-cloud-analisis-statistik-knime-dan-web-deployment">
+<h1>Laporan Tugas Pertemuan 2: Migrasi Data Cloud, Analisis Statistik KNIME, dan Web Deployment<a class="headerlink" href="#laporan-tugas-pertemuan-2-migrasi-data-cloud-analisis-statistik-knime-dan-web-deployment" title="Permalink to this heading">#</a></h1>
+<p><strong>Mata Kuliah:</strong> Penambangan Data / Sains Data<br />
+<strong>Topik:</strong> Integrasi Cloud Database (Aiven), Analisis Deskriptif Statistik (KNIME), dan Publikasi Web Statis</p>
+<hr class="docutils" />
+<section id="ringkasan-tugas">
+<h2>Ringkasan Tugas<a class="headerlink" href="#ringkasan-tugas" title="Permalink to this heading">#</a></h2>
+<ol class="arabic simple">
+<li><p>Memindahkan dataset dari file CSV lokal ke basis data cloud (<strong>Aiven PostgreSQL</strong>).</p></li>
+<li><p>Menghubungkan basis data cloud ke <strong>KNIME Analytics Platform</strong> dan menampilkan ringkasan statistik data.</p></li>
+<li><p>Menjelaskan definisi setiap properti statistik yang dihasilkan oleh KNIME.</p></li>
+<li><p>Memberikan contoh perhitungan matematis untuk setiap properti statistik.</p></li>
+<li><p>Menyajikan seluruh proses dan penjelasan ke dalam situs web statis (<strong>Jupyter Book</strong>).</p></li>
+</ol>
+</section>
+<section id="migrasi-data-csv-ke-cloud-database-aiven-postgresql">
+<h2>1. Migrasi Data CSV ke Cloud Database (Aiven PostgreSQL)<a class="headerlink" href="#migrasi-data-csv-ke-cloud-database-aiven-postgresql" title="Permalink to this heading">#</a></h2>
+<p>Pada tahap ini, data CSV hasil pengolahan sebelumnya dipindahkan ke layanan pangkalan data berbasis cloud <strong>Aiven (PostgreSQL)</strong> agar data tersentralisasi dan dapat diakses dari mana saja secara <em>real-time</em>.</p>
+<section id="langkah-langkah-migrasi-data">
+<h3>Langkah-Langkah Migrasi Data:<a class="headerlink" href="#langkah-langkah-migrasi-data" title="Permalink to this heading">#</a></h3>
+<ol class="arabic simple">
+<li><p><strong>Membuat Instance PostgreSQL di Aiven:</strong></p>
+<ul class="simple">
+<li><p>Masuk ke dashboard <a class="reference external" href="https://aiven.io/">Aiven.io</a>.</p></li>
+<li><p>Buat layanan baru (<em>Create Service</em>) dengan memilih database <strong>PostgreSQL</strong>.</p></li>
+<li><p>Catat informasi koneksi seperti <em>Host</em>, <em>Port</em>, <em>Database Name</em>, <em>User</em>, dan <em>Password</em> (atau gunakan Service URI).</p></li>
+</ul>
+</li>
+<li><p><strong>Menghubungkan Database via Client (pgAdmin / DBeaver / VS Code):</strong></p>
+<ul class="simple">
+<li><p>Buat koneksi baru menggunakan kredensial dari Aiven.</p></li>
+<li><p>Buat tabel baru dengan struktur kolom yang sesuai dengan tipe data pada file CSV.</p></li>
+</ul>
+</li>
+<li><p><strong>Mengunggah (Import) File CSV ke Tabel Cloud:</strong></p>
+<ul class="simple">
+<li><p>Jalankan perintah <code class="docutils literal notranslate"><span class="pre">COPY</span></code> atau gunakan fitur <em>Import Data</em> dari GUI client untuk memasukkan seluruh baris data CSV ke dalam tabel database Aiven.</p></li>
+</ul>
+</li>
+</ol>
+</section>
+<hr class="docutils" />
+<section id="screenshot-langkah-1-aiven-database">
+<h3>📸 Screenshot Langkah 1 (Aiven &amp; Database):<a class="headerlink" href="#screenshot-langkah-1-aiven-database" title="Permalink to this heading">#</a></h3>
+<!-- Ganti link gambar di bawah dengan file screenshot kamu -->
+<p><img alt="Screenshot Import Data CSV di pgAdmin/DBeaver" src="../_images/avien1.png" />
+<em>Gambar 1.1: Dashboard Service PostgreSQL di Aiven Cloud.</em></p>
+<p><img alt="Screenshot Import Data CSV di pgAdmin/DBeaver" src="../_images/pgadmin.png" />
+<em>Gambar 1.2: Proses Import Data CSV ke Tabel Database Aiven.</em></p>
+</section>
+</section>
+<section id="penjelasan-properti-statistik-hasil-knime">
+<h2>3. Penjelasan Properti Statistik Hasil KNIME<a class="headerlink" href="#penjelasan-properti-statistik-hasil-knime" title="Permalink to this heading">#</a></h2>
+<p><img alt="Screenshot Import Data CSV di pgAdmin/DBeaver" src="../_images/hasilknime.png" />
+<em>Gambar 3.3: hasil dari knime.</em></p>
+<p>Node <strong>Statistics</strong> pada KNIME menghasilkan beberapa metrik evaluasi statistik dasar untuk memahami karakteristik dan sebaran data (Data Understanding):</p>
+<ul class="simple">
+<li><p><strong>Column (Kolom):</strong> Nama variabel, atribut, atau fitur dari dataset yang dianalisis.</p></li>
+<li><p><strong>Min (Minimum):</strong> Nilai terendah atau terkecil yang ada pada suatu kolom data.</p></li>
+<li><p><strong>Mean (Rata-rata):</strong> Nilai rata-rata hitung aljabar, diperoleh dari jumlah seluruh nilai data dibagi dengan total banyaknya data.</p></li>
+<li><p><strong>Median:</strong> Nilai tengah dari sekelompok data yang telah diurutkan dari yang terkecil hingga terbesar (membagi data menjadi dua bagian sama besar / Kuartil ke-2).</p></li>
+<li><p><strong>Max (Maksimum):</strong> Nilai tertinggi atau terbesar yang ada pada suatu kolom data.</p></li>
+<li><p><strong>Std. Dev. (Standar Deviasi / Simpangan Baku):</strong> Ukuran seberapa jauh nilai-nilai data menyebar dari nilai rata-ratanya (mean). Semakin kecil nilainya, semakin rapat data ke rata-rata.</p></li>
+<li><p><strong>Skewness (Kemiringan):</strong> Ukuran tingkat ketidaksimetrisan (kemiringan) kurva distribusi data.</p>
+<ul>
+<li><p><em>Skewness = 0</em>: Distribusi simetris sempurna.</p></li>
+<li><p><em>Skewness &gt; 0 (Positif)</em>: Ekor distribusi memanjang ke kanan (sebagian besar data bernilai kecil).</p></li>
+<li><p><em>Skewness &lt; 0 (Negatif)</em>: Ekor distribusi memanjang ke kiri (sebagian besar data bernilai besar).</p></li>
+</ul>
+</li>
+<li><p><strong>Kurtosis (Keruncingan):</strong> Ukuran tingkat keruncingan puncak kurva distribusi data dibandingkan dengan distribusi normal.</p>
+<ul>
+<li><p><em>Leptokurtik (&gt;0)</em>: Puncak tajam/runcing (penumpukan data di pusat &amp; ekor tebal).</p></li>
+<li><p><em>Platikurtik (&lt;0)</em>: Puncak landai/datar.</p></li>
+</ul>
+</li>
+<li><p><strong>No. Missing:</strong> Jumlah sel atau baris data yang kosong (<em>null</em> / <em>missing values</em>) pada kolom tersebut.</p></li>
+<li><p><strong>No. +unlimited (Unlimited Positif):</strong> Jumlah data bernilai positif tak terhingga (<span class="math notranslate nohighlight">\(+\infty\)</span>) akibat hasil pembagian dengan nol atau <em>overflow</em> komputasi.</p></li>
+<li><p><strong>No. -unlimited (Unlimited Negatif):</strong> Jumlah data bernilai negatif tak terhingga (<span class="math notranslate nohighlight">\(-\infty\)</span>).</p></li>
+</ul>
+</section>
+<section id="contoh-perhitungan-properti-statistik">
+<h2>4. Contoh Perhitungan Properti Statistik<a class="headerlink" href="#contoh-perhitungan-properti-statistik" title="Permalink to this heading">#</a></h2>
+<p>Untuk memahami bagaimana KNIME menghitung metrik-metrik di atas, berikut adalah contoh perhitungan manual menggunakan sampel data kecil.</p>
+<section id="sample-data-n-7">
+<h3>Sample Data (<span class="math notranslate nohighlight">\(N = 7\)</span>):<a class="headerlink" href="#sample-data-n-7" title="Permalink to this heading">#</a></h3>
+<p>Misalkan terdapat 7 sampel data numerik konsentrasi polutan:<br />
+$<span class="math notranslate nohighlight">\(X = \{10, 20, 20, 30, 40, 50, 70\}\)</span>$</p>
+</section>
+<hr class="docutils" />
+<section id="minimum-min-maksimum-max">
+<h3>1. Minimum (Min) &amp; Maksimum (Max)<a class="headerlink" href="#minimum-min-maksimum-max" title="Permalink to this heading">#</a></h3>
+<ul class="simple">
+<li><p><strong>Min:</strong> Nilai terendah dalam dataset <span class="math notranslate nohighlight">\(\rightarrow\)</span> <strong>10</strong></p></li>
+<li><p><strong>Max:</strong> Nilai tertinggi dalam dataset <span class="math notranslate nohighlight">\(\rightarrow\)</span> <strong>70</strong></p></li>
+</ul>
+</section>
+<hr class="docutils" />
+<section id="mean-rata-rata">
+<h3>2. Mean (Rata-Rata)<a class="headerlink" href="#mean-rata-rata" title="Permalink to this heading">#</a></h3>
+<p>Rumus:
+$<span class="math notranslate nohighlight">\(\bar{x} = \frac{\sum_{i=1}^{n} x_i}{n}\)</span>$</p>
+<p>Perhitungan:
+$<span class="math notranslate nohighlight">\(\bar{x} = \frac{10 + 20 + 20 + 30 + 40 + 50 + 70}{7} = \frac{240}{7} \approx \mathbf{34.29}\)</span>$</p>
+</section>
+<hr class="docutils" />
+<section id="median-nilai-tengah">
+<h3>3. Median (Nilai Tengah)<a class="headerlink" href="#median-nilai-tengah" title="Permalink to this heading">#</a></h3>
+<p>Karena jumlah data <span class="math notranslate nohighlight">\(n = 7\)</span> (ganjil) dan data sudah terurut:
+Posisi Median <span class="math notranslate nohighlight">\(= \frac{n + 1}{2} = \frac{7 + 1}{2} = 4\)</span> (Data ke-4)</p>
+<p>Data ke-4 dari <span class="math notranslate nohighlight">\(X = \{10, 20, \mathbf{20}, \mathbf{30}, 40, 50, 70\}\)</span> adalah <strong>30</strong>.</p>
+</section>
+<hr class="docutils" />
+<section id="standar-deviasi-sampel">
+<h3>4. Standar Deviasi (Sampel)<a class="headerlink" href="#standar-deviasi-sampel" title="Permalink to this heading">#</a></h3>
+<p>Rumus:
+$<span class="math notranslate nohighlight">\(s = \sqrt{\frac{\sum_{i=1}^{n} (x_i - \bar{x})^2}{n - 1}}\)</span>$</p>
+<p>Perhitungan Selisih Kuadrat <span class="math notranslate nohighlight">\((x_i - 34.29)^2\)</span>:</p>
+<ul class="simple">
+<li><p><span class="math notranslate nohighlight">\((10 - 34.29)^2 = 590.00\)</span></p></li>
+<li><p><span class="math notranslate nohighlight">\((20 - 34.29)^2 = 204.20\)</span></p></li>
+<li><p><span class="math notranslate nohighlight">\((20 - 34.29)^2 = 204.20\)</span></p></li>
+<li><p><span class="math notranslate nohighlight">\((30 - 34.29)^2 = 18.40\)</span></p></li>
+<li><p><span class="math notranslate nohighlight">\((40 - 34.29)^2 = 32.60\)</span></p></li>
+<li><p><span class="math notranslate nohighlight">\((50 - 34.29)^2 = 246.80\)</span></p></li>
+<li><p><span class="math notranslate nohighlight">\((70 - 34.29)^2 = 1275.20\)</span></p></li>
+</ul>
+<div class="math notranslate nohighlight">
+\[\sum (x_i - \bar{x})^2 = 2571.40\]</div>
+<div class="math notranslate nohighlight">
+\[s = \sqrt{\frac{2571.40}{7 - 1}} = \sqrt{428.57} \approx \mathbf{20.70}\]</div>
+</section>
+<hr class="docutils" />
+<section id="skewness-kemiringan">
+<h3>5. Skewness (Kemiringan)<a class="headerlink" href="#skewness-kemiringan" title="Permalink to this heading">#</a></h3>
+<p>Menggunakan rumus koefisien kemiringan Pearson:
+$<span class="math notranslate nohighlight">\(\text{Skewness} = \frac{3 \times (\text{Mean} - \text{Median})}{s} = \frac{3 \times (34.29 - 30)}{20.70} = \frac{12.87}{20.70} \approx \mathbf{0.62}\)</span>$
+<em>(Nilai positif menandakan distribusi data miring ke kanan / positively skewed).</em></p>
+</section>
+<hr class="docutils" />
+<section id="kurtosis-keruncingan">
+<h3>6. Kurtosis (Keruncingan)<a class="headerlink" href="#kurtosis-keruncingan" title="Permalink to this heading">#</a></h3>
+<p>Rumus Momen Kurtosis Sampel Terstandardisasi:
+$<span class="math notranslate nohighlight">\(\text{Kurtosis} = \left[ \frac{1}{n} \sum_{i=1}^{n} \left( \frac{x_i - \bar{x}}{s} \right)^4 \right] - 3\)</span>$
+<em>(Nilai kurtosis dihitung berdasarkan derajat pemangkatan ke-4 simpangan rata-rata).</em></p>
+</section>
+<hr class="docutils" />
+<section id="no-missing-unlimited-unlimited">
+<h3>7. No. Missing, +Unlimited, -Unlimited<a class="headerlink" href="#no-missing-unlimited-unlimited" title="Permalink to this heading">#</a></h3>
+<ul class="simple">
+<li><p><strong>No. Missing:</strong> Jumlah nilai <code class="docutils literal notranslate"><span class="pre">Null</span></code> / kosong. Pada data sampel di atas <span class="math notranslate nohighlight">\(= \mathbf{0}\)</span>.</p></li>
+<li><p><strong>No. +unlimited / -unlimited:</strong> Jumlah data bernilai <span class="math notranslate nohighlight">\(+\infty\)</span> atau <span class="math notranslate nohighlight">\(-\infty\)</span>. Pada data sampel di atas <span class="math notranslate nohighlight">\(= \mathbf{0}\)</span>.</p></li>
+</ul>
+</section>
+</section>
+</section>
+
+    <script type="text/x-thebe-config">
+    {
+        requestKernel: true,
+        binderOptions: {
+            repo: "binder-examples/jupyter-stacks-datascience",
+            ref: "master",
+        },
+        codeMirrorConfig: {
+            theme: "abcdef",
+            mode: "openeo"
+        },
+        kernelOptions: {
+            name: "openeo",
+            path: "./tugas-2-psd"
+        },
+        predefinedOutput: true
+    }
+    </script>
+    <script>kernelName = 'openeo'</script>
+
+                </article>
+              
+
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="../analisis-kualitas-udara-madura/notebooks/Analisis_Kualitas_Udara_Madura.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title">Analisis Kualitas Udara — Wilayah Studi (Madura, Jawa Timur)</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="../tugas-psd-3/analisis-co-pamekasan.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title">LAPORAN ANALISIS DATA KUALITAS UDARA KECAMATAN PAKONG (KONSENTRASI CO)</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <div class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item">
+  <div class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> Contents
+  </div>
+  <nav class="bd-toc-nav page-toc">
+    <ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#ringkasan-tugas">Ringkasan Tugas</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#migrasi-data-csv-ke-cloud-database-aiven-postgresql">1. Migrasi Data CSV ke Cloud Database (Aiven PostgreSQL)</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#langkah-langkah-migrasi-data">Langkah-Langkah Migrasi Data:</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#screenshot-langkah-1-aiven-database">📸 Screenshot Langkah 1 (Aiven &amp; Database):</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#penjelasan-properti-statistik-hasil-knime">3. Penjelasan Properti Statistik Hasil KNIME</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#contoh-perhitungan-properti-statistik">4. Contoh Perhitungan Properti Statistik</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#sample-data-n-7">Sample Data (<span class="math notranslate nohighlight">\(N = 7\)</span>):</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#minimum-min-maksimum-max">1. Minimum (Min) &amp; Maksimum (Max)</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#mean-rata-rata">2. Mean (Rata-Rata)</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#median-nilai-tengah">3. Median (Nilai Tengah)</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#standar-deviasi-sampel">4. Standar Deviasi (Sampel)</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#skewness-kemiringan">5. Skewness (Kemiringan)</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#kurtosis-keruncingan">6. Kurtosis (Keruncingan)</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#no-missing-unlimited-unlimited">7. No. Missing, +Unlimited, -Unlimited</a></li>
+</ul>
+</li>
+</ul>
+  </nav></div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+<div class="bd-footer-content__inner container">
+  
+  <div class="footer-item">
+    
+<p class="component-author">
+By Fikri
+</p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+
+  <p class="copyright">
+    
+      © Copyright 2022.
+      <br/>
+    
+  </p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+</div>
+          </footer>
+        
+
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script src="../_static/scripts/bootstrap.js?digest=dfe6caa3a7d634c4db9b"></script>
+<script src="../_static/scripts/pydata-sphinx-theme.js?digest=dfe6caa3a7d634c4db9b"></script>
+
+  <footer class="bd-footer">
+  </footer>
+  </body>
+</html>

@@ -1,0 +1,15 @@
+format: jb-book
+root: intro
+chapters:
+  - file: analisis-kualitas-udara-madura/notebooks/Analisis_Kualitas_Udara_Madura
+    title: "Analisis Kualitas Udara Madura"
+  - file: tugas-2-psd/Analisis_Kualitas_Udara_Madura
+    title: "Tugas 2: Kualitas Udara Madura"
+  - file: tugas-psd-3/analisis-co-pamekasan
+    title: "Tugas 3: Analisis CO Pamekasan"
+  - file: tugas-psd-4/analisis_kualitas_udara_pca_kmeans_visualisasi_19_dimensi
+    title: "Tugas 4: PCA & K-Means (19 Dimensi)"
+  - file: uas/AudioClasification/README
+    title: "UAS: Audio Classification"
+  - file: uas/ProjectImageClasification/README
+    title: "UAS: Image Classification"

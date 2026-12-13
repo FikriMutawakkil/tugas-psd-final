@@ -1,0 +1,594 @@
+
+
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="generator" content="Docutils 0.18.1: http://docutils.sourceforge.net/" />
+
+    <title>Klasifikasi Kerapian Sandal (Rapi vs Berantakan) — CRISP-DM &amp; Ensemble Learning &#8212; Portofolio Proyek Sains Data</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../../_static/styles/theme.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+<link href="../../_static/styles/bootstrap.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+<link href="../../_static/styles/pydata-sphinx-theme.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+
+  
+  <link href="../../_static/vendor/fontawesome/6.5.2/css/all.min.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+  <link rel="preload" as="font" type="font/woff2" crossorigin href="../../_static/vendor/fontawesome/6.5.2/webfonts/fa-solid-900.woff2" />
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../../_static/vendor/fontawesome/6.5.2/webfonts/fa-brands-400.woff2" />
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../../_static/vendor/fontawesome/6.5.2/webfonts/fa-regular-400.woff2" />
+
+    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css" />
+    <link rel="stylesheet" href="../../_static/styles/sphinx-book-theme.css?digest=14f4ca6b54d191a8c7657f6c759bf11a5fb86285" type="text/css" />
+    <link rel="stylesheet" type="text/css" href="../../_static/togglebutton.css" />
+    <link rel="stylesheet" type="text/css" href="../../_static/copybutton.css" />
+    <link rel="stylesheet" type="text/css" href="../../_static/mystnb.4510f1fc1dee50b3e5859aac5469c37c29e427902b24a333a5f9fcb2f0b3ac41.css" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sphinx-thebe.css" />
+    <link rel="stylesheet" type="text/css" href="../../_static/design-style.4045f2051d55cab465a707391d5b2007.min.css" />
+  
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../../_static/scripts/bootstrap.js?digest=dfe6caa3a7d634c4db9b" />
+<link rel="preload" as="script" href="../../_static/scripts/pydata-sphinx-theme.js?digest=dfe6caa3a7d634c4db9b" />
+  <script src="../../_static/vendor/fontawesome/6.5.2/js/all.min.js?digest=dfe6caa3a7d634c4db9b"></script>
+
+    <script data-url_root="../../" id="documentation_options" src="../../_static/documentation_options.js"></script>
+    <script src="../../_static/jquery.js"></script>
+    <script src="../../_static/underscore.js"></script>
+    <script src="../../_static/_sphinx_javascript_frameworks_compat.js"></script>
+    <script src="../../_static/doctools.js"></script>
+    <script src="../../_static/clipboard.min.js"></script>
+    <script src="../../_static/copybutton.js"></script>
+    <script src="../../_static/scripts/sphinx-book-theme.js?digest=5a5c038af52cf7bc1a1ec88eea08e6366ee68824"></script>
+    <script>let toggleHintShow = 'Click to show';</script>
+    <script>let toggleHintHide = 'Click to hide';</script>
+    <script>let toggleOpenOnPrint = 'true';</script>
+    <script src="../../_static/togglebutton.js"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script src="../../_static/design-tabs.js"></script>
+    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"
+const thebe_selector = ".thebe,.cell"
+const thebe_selector_input = "pre"
+const thebe_selector_output = ".output, .cell_output"
+</script>
+    <script async="async" src="../../_static/sphinx-thebe.js"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'uas/ProjectImageClasification/README';</script>
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" />
+    <link rel="prev" title="🎙️ Voice Authenticity Detector — Human Voice vs AI Generated Voice" href="../AudioClasification/README.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="en"/>
+  </head>
+  
+  
+  <body data-bs-spy="scroll" data-bs-target=".bd-toc-nav" data-offset="180" data-bs-root-margin="0px 0px -60%" data-default-mode="">
+
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+
+  
+  <input type="checkbox"
+          class="sidebar-toggle"
+          id="pst-primary-sidebar-checkbox"/>
+  <label class="overlay overlay-primary" for="pst-primary-sidebar-checkbox"></label>
+  
+  <input type="checkbox"
+          class="sidebar-toggle"
+          id="pst-secondary-sidebar-checkbox"/>
+  <label class="overlay overlay-secondary" for="pst-secondary-sidebar-checkbox"></label>
+  
+  <div class="search-button__wrapper">
+    <div class="search-button__overlay"></div>
+    <div class="search-button__search-container">
+<form class="bd-search d-flex align-items-center"
+      action="../../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         id="search-input"
+         placeholder="Search this book..."
+         aria-label="Search this book..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form></div>
+  </div>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <div class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+    
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../../intro.html">
+  
+  
+  
+  
+  
+  
+    <p class="title logo__title">Portofolio Proyek Sains Data</p>
+  
+</a></div>
+        <div class="sidebar-primary-item"><nav class="bd-links" id="bd-docs-nav" aria-label="Main">
+    <div class="bd-toc-item navbar-nav active">
+        
+        <ul class="nav bd-sidenav bd-sidenav__home-link">
+            <li class="toctree-l1">
+                <a class="reference internal" href="../../intro.html">
+                    Portofolio Proyek Sains Data (PSD)
+                </a>
+            </li>
+        </ul>
+        <ul class="current nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../analisis-kualitas-udara-madura/notebooks/Analisis_Kualitas_Udara_Madura.html">Analisis Kualitas Udara Madura</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../tugas-2-psd/Analisis_Kualitas_Udara_Madura.html">Tugas 2: Kualitas Udara Madura</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../tugas-psd-3/analisis-co-pamekasan.html">Tugas 3: Analisis CO Pamekasan</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../tugas-psd-4/analisis_kualitas_udara_pca_kmeans_visualisasi_19_dimensi.html">Tugas 4: PCA &amp; K-Means (19 Dimensi)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../AudioClasification/README.html">UAS: Audio Classification</a></li>
+<li class="toctree-l1 current active"><a class="current reference internal" href="#">UAS: Image Classification</a></li>
+</ul>
+
+    </div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+  </div>
+  
+  <div id="rtd-footer-container"></div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+
+<div class="sbt-scroll-pixel-helper"></div>
+
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item"><label class="sidebar-toggle primary-toggle btn btn-sm" for="__primary" title="Toggle primary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <span class="fa-solid fa-bars"></span>
+</label></div>
+      
+    </div>
+  
+  
+    <div class="header-article-items__end">
+      
+        <div class="header-article-item">
+
+<div class="article-header-buttons">
+
+
+
+
+
+<div class="dropdown dropdown-download-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Download this page">
+    <i class="fas fa-download"></i>
+  </button>
+  <ul class="dropdown-menu">
+      
+      
+      
+      <li><a href="../../_sources/uas/ProjectImageClasification/README.md" target="_blank"
+   class="btn btn-sm btn-download-source-button dropdown-item"
+   title="Download source file"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file"></i>
+  </span>
+<span class="btn__text-container">.md</span>
+</a>
+</li>
+      
+      
+      
+      
+      <li>
+<button onclick="window.print()"
+  class="btn btn-sm btn-download-pdf-button dropdown-item"
+  title="Print to PDF"
+  data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file-pdf"></i>
+  </span>
+<span class="btn__text-container">.pdf</span>
+</button>
+</li>
+      
+  </ul>
+</div>
+
+
+
+
+<button onclick="toggleFullScreen()"
+  class="btn btn-sm btn-fullscreen-button"
+  title="Fullscreen mode"
+  data-bs-placement="bottom" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-expand"></i>
+  </span>
+
+</button>
+
+
+
+<script>
+document.write(`
+  <button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button" title="light/dark" aria-label="light/dark" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto"></i>
+  </button>
+`);
+</script>
+
+
+<script>
+document.write(`
+  <button class="btn btn-sm pst-navbar-icon search-button search-button__button" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass fa-lg"></i>
+  </button>
+`);
+</script>
+<label class="sidebar-toggle secondary-toggle btn btn-sm" for="__secondary"title="Toggle secondary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <span class="fa-solid fa-list"></span>
+</label>
+</div></div>
+      
+    </div>
+  
+</div>
+</div>
+              
+              
+
+<div id="jb-print-docs-body" class="onlyprint">
+    <h1>Klasifikasi Kerapian Sandal (Rapi vs Berantakan) — CRISP-DM & Ensemble Learning</h1>
+    <!-- Table of contents -->
+    <div id="print-main-content">
+        <div id="jb-print-toc">
+            
+            <div>
+                <h2> Contents </h2>
+            </div>
+            <nav aria-label="Page">
+                <ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#anggota-kelompok">Anggota Kelompok</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#struktur-direktori-proyek">Struktur Direktori Proyek</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#artefak-model-dataset">Artefak Model &amp; Dataset</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#deployment-server-lab-via-docker-port-8032">Deployment Server Lab via Docker (Port <code class="docutils literal notranslate"><span class="pre">8032</span></code>)</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#menjalankan-secara-lokal-tanpa-docker">Menjalankan Secara Lokal (Tanpa Docker)</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#fitur-citra-yang-diekstrak">18 Fitur Citra yang Diekstrak</a></li>
+</ul>
+            </nav>
+        </div>
+    </div>
+</div>
+
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section class="tex2jax_ignore mathjax_ignore" id="klasifikasi-kerapian-sandal-rapi-vs-berantakan-crisp-dm-ensemble-learning">
+<h1>Klasifikasi Kerapian Sandal (Rapi vs Berantakan) — CRISP-DM &amp; Ensemble Learning<a class="headerlink" href="#klasifikasi-kerapian-sandal-rapi-vs-berantakan-crisp-dm-ensemble-learning" title="Permalink to this heading">#</a></h1>
+<p>Proyek <strong>Proyek Sains Data (PSD) — Teknik Informatika 2026</strong> untuk mendeteksi kerapian sandal (<strong>Rapi</strong> vs <strong>Berantakan</strong>) secara otomatis menggunakan ekstraksi <strong>18 fitur citra terstandarisasi</strong> (warna RGB, tepi &amp; kesejajaran orientasi sudut, multi-GLCM, serta cakupan spasial objek), aturan domain <strong>Lantai Kosong = Rapi</strong>, dan metode <strong>Ensemble Learning (<code class="docutils literal notranslate"><span class="pre">Soft</span> <span class="pre">Voting</span></code>)</strong>.</p>
+<section id="anggota-kelompok">
+<h2>Anggota Kelompok<a class="headerlink" href="#anggota-kelompok" title="Permalink to this heading">#</a></h2>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head text-center"><p>No</p></th>
+<th class="head text-left"><p>Nama Lengkap</p></th>
+<th class="head text-center"><p>NIM</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td class="text-center"><p>1</p></td>
+<td class="text-left"><p><strong>Muhammad Ainul Fuady</strong></p></td>
+<td class="text-center"><p><code class="docutils literal notranslate"><span class="pre">240411100009</span></code></p></td>
+</tr>
+<tr class="row-odd"><td class="text-center"><p>2</p></td>
+<td class="text-left"><p><strong>Irwan Dwi Mukhlisin</strong></p></td>
+<td class="text-center"><p><code class="docutils literal notranslate"><span class="pre">240411100010</span></code></p></td>
+</tr>
+<tr class="row-even"><td class="text-center"><p>3</p></td>
+<td class="text-left"><p><strong>A. Fikri Mutawakkil</strong></p></td>
+<td class="text-center"><p><code class="docutils literal notranslate"><span class="pre">240411100105</span></code></p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<hr class="docutils" />
+<section id="struktur-direktori-proyek">
+<h2>Struktur Direktori Proyek<a class="headerlink" href="#struktur-direktori-proyek" title="Permalink to this heading">#</a></h2>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>ProjectImageClasification/
+├── code/
+│   ├── main.ipynb                   # Notebook utama end-to-end berbasis 6 fase CRISP-DM
+│   └── rename_gambar.py             # Utilitas penamaan ulang dataset secara berurutan
+├── hasil_ekstraksi/
+│   ├── ekstraksi_fitur_image.csv    # Hasil ekstraksi 18 fitur dari 403 citra asli
+│   ├── train_data.csv               # Data latih berstrata (80% — 322 citra)
+│   └── test_data.csv                # Data uji berstrata (20% — 81 citra)
+├── model/
+│   └── model_sandal_ensemble.pkl    # Pipeline model terpadu (~9,5 MB, sudah termasuk di repo)
+├── static/
+│   └── style.css                    # Styling antarmuka web
+├── templates/
+│   └── index.html                   # Halaman utama web (Kamera Browser, ESP32-CAM, Upload)
+├── app.py                           # Server Flask (mendukung env PORT, default 5000 / Docker 8032)
+├── Dockerfile                       # Build image Python 3.12 + dependensi sistem OpenCV/XGBoost
+├── docker-compose.yml               # Konfigurasi kontainer (Port 8032:8032)
+├── .dockerignore                    # Pengecualian file non-runtime saat build image
+├── requirements.txt                 # Daftar dependensi library Python proyek
+├── _config.yml                      # Konfigurasi Jupyter Book (GitHub Pages)
+├── _toc.yml                         # Daftar isi Jupyter Book
+├── panduan_web.md                   # Panduan aplikasi web untuk dokumentasi Jupyter Book
+└── README.md                        # Dokumentasi proyek
+</pre></div>
+</div>
+</section>
+<hr class="docutils" />
+<section id="artefak-model-dataset">
+<h2>Artefak Model &amp; Dataset<a class="headerlink" href="#artefak-model-dataset" title="Permalink to this heading">#</a></h2>
+<ul class="simple">
+<li><p><strong>Model Terlatih (<code class="docutils literal notranslate"><span class="pre">model/model_sandal_ensemble.pkl</span></code>)</strong>: Berukuran ~9,5 MB dan <strong>sudah disertakan langsung</strong> di dalam repository ini (tidak perlu mengunduh file model tambahan saat deployment).</p></li>
+<li><p><strong>Dataset Hasil Ekstraksi (<code class="docutils literal notranslate"><span class="pre">hasil_ekstraksi/*.csv</span></code>)</strong>: Berisi fitur terstandarisasi untuk eksperimen ulang di <code class="docutils literal notranslate"><span class="pre">code/main.ipynb</span></code>.</p></li>
+</ul>
+</section>
+<hr class="docutils" />
+<section id="deployment-server-lab-via-docker-port-8032">
+<h2>Deployment Server Lab via Docker (Port <code class="docutils literal notranslate"><span class="pre">8032</span></code>)<a class="headerlink" href="#deployment-server-lab-via-docker-port-8032" title="Permalink to this heading">#</a></h2>
+<p>Aplikasi ini siap dijalankan langsung di server Proxmox / Linux maupun komputer lokal menggunakan Docker dengan <strong>1 port terbuka (<code class="docutils literal notranslate"><span class="pre">8032</span></code>)</strong>:</p>
+<ol class="arabic">
+<li><p><strong>Clone repository dan masuk ke direktori proyek:</strong></p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>git<span class="w"> </span>clone<span class="w"> </span>https://github.com/muhammadainulfuady/ProjectImageClasification.git
+<span class="nb">cd</span><span class="w"> </span>ProjectImageClasification
+</pre></div>
+</div>
+</li>
+<li><p><strong>Build dan jalankan aplikasi dengan 1 perintah:</strong></p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>docker<span class="w"> </span>compose<span class="w"> </span>up<span class="w"> </span>--build<span class="w"> </span>-d
+</pre></div>
+</div>
+<p><em>(Atau tanpa <code class="docutils literal notranslate"><span class="pre">-d</span></code> untuk melihat log langsung di terminal: <code class="docutils literal notranslate"><span class="pre">docker</span> <span class="pre">compose</span> <span class="pre">up</span> <span class="pre">--build</span></code>)</em></p>
+</li>
+<li><p><strong>Akses aplikasi web:</strong></p>
+<ul class="simple">
+<li><p>Buka browser menuju <code class="docutils literal notranslate"><span class="pre">http://&lt;IP-SERVER-LAB&gt;:8032</span></code> (atau <code class="docutils literal notranslate"><span class="pre">http://localhost:8032</span></code> secara lokal).</p></li>
+<li><p>Catatan kamera browser: mode <strong>Kamera Browser</strong> (<code class="docutils literal notranslate"><span class="pre">getUserMedia</span></code>) membutuhkan akses melalui <strong>HTTPS</strong> (misal reverse proxy / ngrok) atau <code class="docutils literal notranslate"><span class="pre">localhost</span></code>. Pada akses HTTP biasa, fitur <strong>Unggah Foto / Galeri</strong> dan <strong>Kamera ESP32</strong> tetap dapat digunakan normal.</p></li>
+</ul>
+</li>
+<li><p><strong>Menghentikan kontainer:</strong></p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>docker<span class="w"> </span>compose<span class="w"> </span>down
+</pre></div>
+</div>
+</li>
+</ol>
+</section>
+<hr class="docutils" />
+<section id="menjalankan-secara-lokal-tanpa-docker">
+<h2>Menjalankan Secara Lokal (Tanpa Docker)<a class="headerlink" href="#menjalankan-secara-lokal-tanpa-docker" title="Permalink to this heading">#</a></h2>
+<ol class="arabic">
+<li><p><strong>Instalasi Dependensi:</strong></p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>pip<span class="w"> </span>install<span class="w"> </span>-r<span class="w"> </span>requirements.txt
+</pre></div>
+</div>
+</li>
+<li><p><strong>Jalankan Server Flask (default port <code class="docutils literal notranslate"><span class="pre">5000</span></code>, atau set <code class="docutils literal notranslate"><span class="pre">PORT=8032</span></code>):</strong></p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>python<span class="w"> </span>app.py
+</pre></div>
+</div>
+<p>Buka <code class="docutils literal notranslate"><span class="pre">http://127.0.0.1:5000</span></code> pada browser.</p>
+</li>
+<li><p><strong>Fitur Utama Web App:</strong></p>
+<ul class="simple">
+<li><p><strong>Kamera Browser</strong>: Streaming langsung kamera perangkat, dilengkapi tombol <strong>Tangkap Gambar</strong> dan <strong>Kunci Otomatis 5 Detik</strong> saat kamera stabil tidak bergerak.</p></li>
+<li><p><strong>Kamera ESP32 (<code class="docutils literal notranslate"><span class="pre">ShoeSense-CAM</span></code>)</strong>: Cari otomatis (<code class="docutils literal notranslate"><span class="pre">UDP</span> <span class="pre">4210</span></code> / <code class="docutils literal notranslate"><span class="pre">http://192.168.4.1</span></code>), ambil foto + prediksi tanpa CORS, dan kontrol LED indikator ESP32.</p></li>
+<li><p><strong>Kamera Server Lokal</strong>: Mengakses webcam fisik komputer tempat Flask berjalan.</p></li>
+<li><p><strong>Unggah Foto / Galeri</strong>: Analisis foto dari penyimpanan perangkat.</p></li>
+</ul>
+</li>
+<li><p><strong>Eksperimen Notebook &amp; Build Web Statis (Jupyter Book):</strong></p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>jupyter-book<span class="w"> </span>build<span class="w"> </span>.
+</pre></div>
+</div>
+</li>
+</ol>
+</section>
+<hr class="docutils" />
+<section id="fitur-citra-yang-diekstrak">
+<h2>18 Fitur Citra yang Diekstrak<a class="headerlink" href="#fitur-citra-yang-diekstrak" title="Permalink to this heading">#</a></h2>
+<ol class="arabic simple">
+<li><p><strong>Warna RGB (6 fitur)</strong>: <code class="docutils literal notranslate"><span class="pre">mean_red</span></code>, <code class="docutils literal notranslate"><span class="pre">mean_green</span></code>, <code class="docutils literal notranslate"><span class="pre">mean_blue</span></code>, <code class="docutils literal notranslate"><span class="pre">std_red</span></code>, <code class="docutils literal notranslate"><span class="pre">std_green</span></code>, <code class="docutils literal notranslate"><span class="pre">std_blue</span></code></p></li>
+<li><p><strong>Tepi &amp; Kesejajaran Orientasi Sudut (5 fitur)</strong>: <code class="docutils literal notranslate"><span class="pre">edge_laplacian_variance</span></code>, <code class="docutils literal notranslate"><span class="pre">edge_density</span></code>, <code class="docutils literal notranslate"><span class="pre">orient_entropy</span></code>, <code class="docutils literal notranslate"><span class="pre">orient_dominance</span></code>, <code class="docutils literal notranslate"><span class="pre">orient_top2_ratio</span></code></p></li>
+<li><p><strong>Tekstur Multi-Arah GLCM (4 fitur)</strong>: <code class="docutils literal notranslate"><span class="pre">glcm_contrast</span></code>, <code class="docutils literal notranslate"><span class="pre">glcm_homogeneity</span></code>, <code class="docutils literal notranslate"><span class="pre">glcm_energy</span></code>, <code class="docutils literal notranslate"><span class="pre">glcm_correlation</span></code></p></li>
+<li><p><strong>Cakupan &amp; Sebaran Spasial Objek (3 fitur)</strong>: <code class="docutils literal notranslate"><span class="pre">obj_coverage</span></code>, <code class="docutils literal notranslate"><span class="pre">spatial_spread_x</span></code>, <code class="docutils literal notranslate"><span class="pre">spatial_spread_y</span></code> (dilengkapi detektor morfologi lantai kosong otomatis dianggap <strong>Rapi</strong>)</p></li>
+</ol>
+</section>
+</section>
+
+    <script type="text/x-thebe-config">
+    {
+        requestKernel: true,
+        binderOptions: {
+            repo: "binder-examples/jupyter-stacks-datascience",
+            ref: "master",
+        },
+        codeMirrorConfig: {
+            theme: "abcdef",
+            mode: "python"
+        },
+        kernelOptions: {
+            name: "python3",
+            path: "./uas\ProjectImageClasification"
+        },
+        predefinedOutput: true
+    }
+    </script>
+    <script>kernelName = 'python3'</script>
+
+                </article>
+              
+
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="../AudioClasification/README.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title">🎙️ Voice Authenticity Detector — Human Voice vs AI Generated Voice</p>
+      </div>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <div class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item">
+  <div class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> Contents
+  </div>
+  <nav class="bd-toc-nav page-toc">
+    <ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#anggota-kelompok">Anggota Kelompok</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#struktur-direktori-proyek">Struktur Direktori Proyek</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#artefak-model-dataset">Artefak Model &amp; Dataset</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#deployment-server-lab-via-docker-port-8032">Deployment Server Lab via Docker (Port <code class="docutils literal notranslate"><span class="pre">8032</span></code>)</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#menjalankan-secara-lokal-tanpa-docker">Menjalankan Secara Lokal (Tanpa Docker)</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#fitur-citra-yang-diekstrak">18 Fitur Citra yang Diekstrak</a></li>
+</ul>
+  </nav></div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+<div class="bd-footer-content__inner container">
+  
+  <div class="footer-item">
+    
+<p class="component-author">
+By Fikri
+</p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+
+  <p class="copyright">
+    
+      © Copyright 2022.
+      <br/>
+    
+  </p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+</div>
+          </footer>
+        
+
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script src="../../_static/scripts/bootstrap.js?digest=dfe6caa3a7d634c4db9b"></script>
+<script src="../../_static/scripts/pydata-sphinx-theme.js?digest=dfe6caa3a7d634c4db9b"></script>
+
+  <footer class="bd-footer">
+  </footer>
+  </body>
+</html>
